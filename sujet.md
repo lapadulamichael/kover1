@@ -508,7 +508,7 @@ pouvant aller jusqu'à **50%** pourra être appliquée:
 - Les utilisateurs `blondin_al` et `guite-vinet.julien` doivent avoir accès
   à votre projet en mode *Maintainer*.
 - Votre dépôt doit être un *fork* du [gabarit
-  fourni](https://gitlab.info.uqam.ca/inf31351/inf3135-251-tp1).
+  fourni](https://gitlab.info.uqam.ca/inf31351/20251/inf3135-251-tp1).
 - Votre dépôt doit être **privé**.
 - Il est interdit d'utiliser l'**allocation dynamique** dans ce travail
   (fonctions `malloc`, `calloc`, `realloc`, `free`).
