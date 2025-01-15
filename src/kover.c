@@ -1,0 +1,117 @@
+#include <ctype.h>
+#include <limits.h>
+#include <stdbool.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+// Constants
+// ---------
+
+// The help to display
+#define HELP "Usage: kover SUBCOMMAND\n\
+Handles positioning of communication antennas by reading a scene on stdin.\n\
+\n\
+SUBCOMMAND is mandatory and must take one of the following values:\n\
+  bounding-box: returns a bounding box of the loaded scene\n\
+  describe: describes the loaded scene in details\n\
+  help: shows this message\n\
+  summarize: summarizes the loaded scene\n\
+\n\
+A scene is a text stream that must satisfy the following syntax:\n\
+\n\
+  1. The first line must be exactly 'begin scene'\n\
+  2. The last line must be exactly 'end scene'\n\
+  3. Any line between the first and last line must either be a building line\n\
+     or an antenna line\n\
+  4. A building line has the form 'building ID X Y W H' (with any number of\n\
+     blank characters before or after), where\n\
+       ID is the building identifier\n\
+       X is the x-coordinate of the building\n\
+       Y is the y-coordinate of the building\n\
+       W is the half-width of the building\n\
+       H is the half-height of the building\n\
+  5. An antenna line has the form 'antenna ID X Y R' (with any number of\n\
+     blank characters before or after), where\n\
+       ID is the building identifier\n\
+       X is the x-coordinate of the antenna\n\
+       Y is the y-coordinate of the antenna\n\
+       R is the radius scope of the antenna\n"
+
+// The maximum length of a line in a scene stream
+#define MAX_LENGTH 50
+// The maximum length of an identifier
+#define MAX_LENGTH_ID 10
+// The maximum number of buildings in a scene
+#define NUM_MAX_BUILDINGS 100
+// The maximum number of antennas in a scene
+#define NUM_MAX_ANTENNAS 100
+// The maximum number of tokens in a line
+#define MAX_NUM_TOKENS 6
+// The maximum lenght of a token in a line
+#define MAX_TOKEN_LENGTH 10
+
+// Types
+// -----
+
+// A building
+struct Building {
+  // The identifier of the building
+  char id[MAX_LENGTH_ID + 1];
+  // The x coordinate of the building
+  int x;
+  // The y coordinate of the building
+  int y;
+  // The half width of the building (half length in x direction)
+  int w;
+  // The half height of the building (half length in y direction)
+  int h;
+};
+
+// An antenna
+struct Antenna {
+  // The identifier of the antenna
+  char id[MAX_LENGTH_ID + 1];
+  // The x coordinate of the antenna
+  int x;
+  // The y coordinate of the antenna
+  int y;
+  // The radius of the antenna
+  int r;
+};
+
+// A scene
+struct Scene {
+  // The number of building in the scene
+  unsigned int num_buildings;
+  // The buildings of the scene
+  struct Building buildings[NUM_MAX_BUILDINGS];
+  // The number of antennas in the scene
+  unsigned int num_antennas;
+  // The antennas of the scene
+  struct Antenna antennas[NUM_MAX_ANTENNAS];
+};
+
+// A parsed line
+struct ParsedLine {
+  // The number of parsed token
+  unsigned int num_tokens;
+  // The tokens
+  char tokens[MAX_NUM_TOKENS][MAX_TOKEN_LENGTH];
+  // The number of the line
+  int line_number;
+};
+
+// Main function
+// -------------
+
+/**
+ * Main function
+ *
+ * @param argc  The number of arguments
+ * @param argv  The arguments
+ */
+int main(int argc, char* argv[]) {
+  puts("kover");
+  return 0;
+}
