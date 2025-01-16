@@ -190,6 +190,10 @@ $ bin/kover summarize < examples/3b2a.scene
 A scene with 3 buildings and 2 antennas
 ```
 
+La commande affiche en premier le nombre de buildings et ensuite le nombre
+d'antennes. Elle doit mettre les noms au pluriel quand il y en a plusieurs. De
+plus, elle ne doit afficher que les objets qui apparaissent au moins une fois.
+
 ## La sous-commande `describe`
 
 La sous-commande `describe` doit afficher, en plus du résumé, le détail des
@@ -205,10 +209,14 @@ A scene with 3 buildings and 2 antennas
   antenna a2 at 16 3 with range 4
 ```
 
+Les buildings doivent être affichés en premier, suivis des antennes, avec une
+indentation de 2 espaces. Les buildings et les antennes doivent apparaître en
+suivant l'ordre lexicographique des identifiants.
+
 ## La sous-commande `bounding-box`
 
 Finalement, la sous-commande `bounding-box` doit afficher les dimensions du
-plus petits rectangles qui contient tous les éléments de la scène, incluant la
+plus petit rectangle qui contient tous les éléments de la scène, incluant la
 portée des antennes.
 
 ```
@@ -219,10 +227,10 @@ bounding box [-1, 20] x [-2, 11]
 ## Validation
 
 Votre programme doit détecter les erreurs d'utilisation. En particulier,
-lorsque le problème a une exécution normale (sans erreur), alors le code `0`
-doit être retourné. En cas d'erreur, vous devez retourner le code `1`.
-Lorsqu'une erreur survient, un message expliquant l'erreur doit être affiché
-sur le canal d'erreur (`stderr`).
+lorsqu'il s'exécute de façon normale (sans erreur), alors le code `0` doit être
+retourné. En cas d'erreur, vous devez retourner le code `1`. Lorsqu'une erreur
+survient, un message expliquant l'erreur doit être affiché sur le canal
+d'erreur (`stderr`).
 
 1. Si on oublie de fournir une sous-commande, le message suivant doit être
    affiché:
@@ -317,8 +325,8 @@ sur le canal d'erreur (`stderr`).
 
 Des erreurs similaires pour les lignes de type antenne doivent également être
 considérées. Toutes ces erreurs sont couvertes dans les tests fonctionnels
-disponibles dans les fichiers `*.bats` du répertoire [`bats`](bats). En cas de
-doute sur le comportement à adopter dans certaines situations, n'hésitez pas
+disponibles dans les fichiers `test*.bats` du répertoire [`bats`](bats). En cas
+de doute sur le comportement à adopter dans certaines situations, n'hésitez pas
 à poser des questions pour avoir des précisions.
 
 ## Hypothèses simplificatrices
