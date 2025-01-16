@@ -384,7 +384,7 @@ modifier ou de les supprimer si vous préférez travailler différemment.
 
 Des Makefiles sont fournis afin d'automatiser certaines tâches. Normalement,
 vous ne devriez pas avoir besoin de les modifier, mais vous pouvez le faire si
-vous souhaiter automatiser d'autres tâches.
+vous souhaitez automatiser d'autres tâches.
 
 ### Tests fonctionnels
 
@@ -418,6 +418,9 @@ sur votre machine à l'aide de [Pandoc](https://pandoc.org/), mais il est aussi
 conseillé de vérifier, avant la remise finale, que le résultat produit sur la
 page d'accueil de GitLab est celui auquel vous vous attendez.
 
+Il est acceptable de recopier tels quels des passages du fichier `sujet.md`
+dans le fichier `README.md` que vous remettrez.
+
 Évitez d'abuser du gras, de l'italique et du HTML brut dans le fichier
 `README.md`. Exploitez au maximum les listes à puces et formatez les noms de
 fichier et le code à l'aide des apostrophes inversés. Finalement, soignez la
@@ -428,9 +431,9 @@ qualité de la langue, qui sera prise en considération dans le fichier
 
 Il est important de suivre l'évolution de votre projet à l'aide de Git. Vous
 devez cloner (à l'aide du bouton *fork*) le gabarit du projet fourni et ajouter
-vos modifications à l'aide de *commits*. En particulier, il est possible que je
-doive apporter des corrections ultérieures à l'énoncé que vous pourrez
-récupérer facilement si nous avons un historique **commun**.
+vos modifications à l'aide de *commits*. En particulier, il est possible que
+j'apporte des corrections ultérieures à l'énoncé que vous pourrez récupérer
+facilement si nous avons un historique **commun**.
 
 N'oubliez pas de bien configurer correctement votre fichier `.gitconfig` qui
 permet de vous identifier comme auteur de *commits*, en y indiquant vos
@@ -476,10 +479,10 @@ $ make test
 
 pour lancer la suite de tests.
 
-Cependant, prenez note que la couverture de tests n'est pas **complète**. Il
-est donc possible que des tests soient ajoutés pour la correction finale. Si
-vous avez un doute sur le comportement attendu d'une certaine situation, c'est
-votre responsabilité de poser des questions pour obtenir des précisions.
+Cependant, prenez note que la couverture de tests n'est pas **complète**. Des
+tests seront ajoutés lors de la correction finale. Si vous avez un doute sur le
+comportement attendu d'une certaine situation, c'est votre responsabilité de
+poser des questions pour obtenir des précisions.
 
 ### Barème
 
@@ -517,7 +520,7 @@ Plus précisément, les éléments suivants seront pris en compte:
 
 ### Pénalités
 
-Si votre programme ne compile pas, une pénalité pouvant aller jusqu'à 100%
+Si votre programme ne compile pas, une pénalité pouvant aller jusqu'à **100%**
 pourra être appliquée.
 
 En outre, si vous ne respectez pas les critères suivants, une pénalité
@@ -539,9 +542,9 @@ pouvant aller jusqu'à **50%** pourra être appliquée:
 ## Remise
 
 La remise se fait automatiquement en ajoutant les utilisateurs `blondin_al` et
-`guite-vinet.julien`, vous n'avez rien de plus à faire. À moins d'indication
-contraire de votre part, ce sera le dernier (*commit*) disponible sur votre
-branche `master` qui sera considéré pour la correction.
+`guite-vinet.julien` en mode *Maintainer*, vous n'avez rien de plus à faire.
+À moins d'indication contraire de votre part, ce sera le dernier (*commit*)
+disponible sur votre branche `master` qui sera considéré pour la correction.
 
 Le travail doit être remis au plus tard le **dimanche 16 février à 23h59**.
 À partir de minuit, une pénalité de **2 points** par heure de retard sera
