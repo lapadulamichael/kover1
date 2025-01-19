@@ -111,17 +111,24 @@ struct ParsedLine {
  * @param argc  The number of arguments
  * @param argv  The arguments
  */
+int check_arg_valide(const char* arg){
+	if (strcmp(arg, "bounding-box") != 0 &&
+      		strcmp(arg, "describe") != 0 &&
+      		strcmp(arg, "help") != 0 &&
+	      	strcmp(arg, "summarize") != 0) {
+		return 0;
+	}    
+	return 1;
+}
+
 int main(int argc, char* argv[]) {
   if (argc < 2) {
 	  fprintf(stderr, "error: subcommand is mandatory\n");
 	  return 1;
   }
-  if (strcmp(argv[1], "bounding-box") != 0 &&
-      strcmp(argv[1], "describe") != 0 &&
-      strcmp(argv[1], "help") != 0 &&
-      strcmp(argv[1], "summarize") != 0) {
+  if (!check_arg_valide(argv[1])){
 	  fprintf(stderr, "error: subcommand '%s' is not recognized\n", argv[1]);
-	  return 1;
+  	  return 1;
   }
   puts("kover");
   return 0;
