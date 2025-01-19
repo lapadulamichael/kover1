@@ -15,7 +15,6 @@ setup() {
 }
 
 @test "kover with unrecognized subcommand reports wrong usage" {
-  skip
   run kover thing
   [ "$status" -eq 1 ]
   assert_output "error: subcommand 'thing' is not recognized"

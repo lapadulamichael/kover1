@@ -116,6 +116,13 @@ int main(int argc, char* argv[]) {
 	  fprintf(stderr, "error: subcommand is mandatory\n");
 	  return 1;
   }
+  if (strcmp(argv[1], "bounding-box") != 0 &&
+      strcmp(argv[1], "describe") != 0 &&
+      strcmp(argv[1], "help") != 0 &&
+      strcmp(argv[1], "summarize") != 0) {
+	  fprintf(stderr, "error: subcommand '%s' is not recognized\n", argv[1]);
+	  return 1;
+  }
   puts("kover");
   return 0;
 }
