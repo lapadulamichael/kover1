@@ -9,7 +9,6 @@ setup() {
 # -----------
 
 @test "kover without subcommand reports wrong usage" {
-  skip
   run kover
   [ "$status" -eq 1 ]
   assert_output "error: subcommand is mandatory"

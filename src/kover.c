@@ -112,6 +112,10 @@ struct ParsedLine {
  * @param argv  The arguments
  */
 int main(int argc, char* argv[]) {
+  if (argc < 2) {
+	  fprintf(stderr, "error: subcommand is mandatory\n");
+	  return 1;
+  }
   puts("kover");
   return 0;
 }
