@@ -121,6 +121,30 @@ int check_arg_valide(const char* arg){
 	return 1;
 }
 
+char* get_line(FILE* file, int ligne) {
+    static char line[MAX_LENGTH];
+    int current_line = 0;
+
+    while (fgets(line, sizeof(line), file) != NULL) {
+        current_line++;
+        if (current_line == ligne) {
+            line[strcspn(line, "\n")] = '\0';
+            return line;
+        }
+    }
+    rewind(file);
+    return NULL;
+}
+int get_number_of_lines(FILE* file) {
+	static char line[MAX_LENGTH];
+	int current_line = 1;
+
+	while (fgets(line, sizeof(line), file) != NULL) {
+		current_line++;
+	}
+	rewind(file);
+	return current_line;
+}
 int main(int argc, char* argv[]) {
   if (argc < 2) {
 	  fprintf(stderr, "error: subcommand is mandatory\n");
@@ -129,6 +153,18 @@ int main(int argc, char* argv[]) {
   if (!check_arg_valide(argv[1])){
 	  fprintf(stderr, "error: subcommand '%s' is not recognized\n", argv[1]);
   	  return 1;
+  }
+  //verifications debut/fin
+  char *line = get_line(stdin, 1);
+  if (line == NULL || strcmp(line, "begin scene") != 0){
+	  fprintf(stderr, "error: first line must be exactly 'begin scene'\n");
+	  return 1;
+  }
+  int count = get_number_of_lines(stdin);
+  line = get_line(stdin, count);
+  if (line == NULL || strcmp(line, "end scene") != 0){
+          fprintf(stderr, "error: last line must be exactly 'end scene'\n");
+          return 1;
   }
   puts("kover");
   return 0;

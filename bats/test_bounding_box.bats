@@ -55,7 +55,6 @@ setup() {
 # -----------
 
 @test "kover bounding-box reports an error when first line is invalid" {
-  skip
   run kover bounding-box < "$examples_dir"/first_line.invalid
   [ "$status" -eq 1 ]
   assert_output "error: first line must be exactly 'begin scene'"
@@ -69,8 +68,8 @@ setup() {
 }
 
 @test "kover bounding-box reports an error when last line is not 'end scene'" {
-  skip
   run kover bounding-box < "$examples_dir"/no_end_scene.invalid
+  echo $output
   [ "$status" -eq 1 ]
   assert_output "error: last line must be exactly 'end scene'"
 }
