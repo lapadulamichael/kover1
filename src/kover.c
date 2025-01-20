@@ -135,6 +135,7 @@ char* get_line(FILE* file, int ligne) {
     rewind(file);
     return NULL;
 }
+
 int get_number_of_lines(FILE* file) {
 	static char line[MAX_LENGTH];
 	int current_line = 1;
@@ -145,6 +146,36 @@ int get_number_of_lines(FILE* file) {
 	rewind(file);
 	return current_line;
 }
+
+int verif_first(){
+  char *line = get_line(stdin, 1);
+  if (line == NULL || strcmp(line, "begin scene") != 0){
+          fprintf(stderr, "error: first line must be exactly 'begin scene'\n");
+          return 0;
+  }
+  return 1;
+}
+
+int verif_last(){
+  int count = get_number_of_lines(stdin);
+  char *line = get_line(stdin, count);
+  if (line == NULL || strcmp(line, "end scene") != 0){
+          fprintf(stderr, "error: last line must be exactly 'end scene'\n");
+          return 0;
+  }
+  return 1;  
+}
+
+int verification_in(FILE *file){
+  if (verif_first() == 0){
+	return 0;
+  }
+  if (verif_last() == 0){
+  	return 0;
+  }
+  return 1;
+}
+
 int main(int argc, char* argv[]) {
   if (argc < 2) {
 	  fprintf(stderr, "error: subcommand is mandatory\n");
@@ -155,16 +186,8 @@ int main(int argc, char* argv[]) {
   	  return 1;
   }
   //verifications debut/fin
-  char *line = get_line(stdin, 1);
-  if (line == NULL || strcmp(line, "begin scene") != 0){
-	  fprintf(stderr, "error: first line must be exactly 'begin scene'\n");
-	  return 1;
-  }
-  int count = get_number_of_lines(stdin);
-  line = get_line(stdin, count);
-  if (line == NULL || strcmp(line, "end scene") != 0){
-          fprintf(stderr, "error: last line must be exactly 'end scene'\n");
-          return 1;
+  if(!verification_in(stdin)){
+  	return 1;
   }
   puts("kover");
   return 0;
