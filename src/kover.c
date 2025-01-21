@@ -166,22 +166,41 @@ int verif_last(){
   return 1;  
 }
 
+int parse_line(const char *line, int line_number, struct ParsedLine *parsed_line) {
+  char temp_line[MAX_LENGTH];
+  strcpy(temp_line, line);
+
+  parsed_line->num_tokens = 0;
+  parsed_line->line_number = line_number;
+
+  char *token = strtok(temp_line, DELIMS);
+  while (token != NULL) {
+	if (parsed_line->num_tokens > MAX_NUM_TOKENS) {
+		printf("max num of token reached at line %d", line_number);
+	}
+
+	strncpy(parsed_line->tokens[parsed_line->num_tokens], token, MAX_TOKEN_LENGTH - 1);
+	parsed_line->num_tokens++;
+	token = strtok(NULL, DELIMS);
+  }
+
+}
+
 int verif_type(FILE *file) {
   rewind(file);
   int count = get_number_of_lines(file) - 1;
   int line_number = 2;
   while(line_number < count) {
 	  char *line = get_line(file, line_number);
-	  char une_ligne[MAX_LENGTH];
-	  char *token;
 
-	  strcpy(une_ligne, line);
-	  token = strtok(une_ligne, DELIMS);
-	  if (strcmp(token, "building") && strcmp(token, "antenna") != 0) {
- 	  	fprintf(stderr, "error: unrecognized line (line #%d)", line_number);
-		return 0;
+	  struct ParsedLine parsed_line;
+	  parse_line(line, line_number, &parsed_line);
+
+	  if (strcmp(parsed_line.tokens[0], "building") != 0 &&
+	      strcmp(parsed_line.tokens[0], "antenna") != 0) {
+		fprintf(stderr, "error: unrecognized line (line #%d)\n", line_number);
+	  	return 0;
 	  }
-
 	  line_number++;
   }
   return 1;
@@ -213,6 +232,9 @@ int main(int argc, char* argv[]) {
   if(!verification_in(stdin)){
   	return 1;
   }
+
+
+  
 
   puts("kover");
   return 0;
