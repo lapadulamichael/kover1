@@ -50,6 +50,8 @@ A scene is a text stream that must satisfy the following syntax:\n\
 #define MAX_NUM_TOKENS 6
 // The maximum lenght of a token in a line
 #define MAX_TOKEN_LENGTH 10
+// The maximum amount of elements in a scene
+#define MAX_PARSED_LINES 200
 
 #define DELIMS " "
 // Types
@@ -102,6 +104,8 @@ struct ParsedLine {
   // The number of the line
   int line_number;
 };
+
+struct ParsedLine parsed_lines[MAX_PARSED_LINES];
 
 // Main function
 // -------------
@@ -175,10 +179,6 @@ int parse_line(const char *line, int line_number, struct ParsedLine *parsed_line
 
   char *token = strtok(temp_line, DELIMS);
   while (token != NULL) {
-	if (parsed_line->num_tokens > MAX_NUM_TOKENS) {
-		printf("max num of token reached at line %d", line_number);
-	}
-
 	strncpy(parsed_line->tokens[parsed_line->num_tokens], token, MAX_TOKEN_LENGTH - 1);
 	parsed_line->num_tokens++;
 	token = strtok(NULL, DELIMS);
@@ -195,12 +195,23 @@ int verif_type(FILE *file) {
 
 	  struct ParsedLine parsed_line;
 	  parse_line(line, line_number, &parsed_line);
+	  parsed_lines[line_number - 1] = parsed_line;
+
 
 	  if (strcmp(parsed_line.tokens[0], "building") != 0 &&
 	      strcmp(parsed_line.tokens[0], "antenna") != 0) {
 		fprintf(stderr, "error: unrecognized line (line #%d)\n", line_number);
 	  	return 0;
 	  }
+	  if (strcmp(parsed_line.tokens[0], "building") == 0 && parsed_line.num_tokens != 6) {
+	  	fprintf(stderr, "error: building line has wrong number of arguments (line #%d)\n", line_number);
+		return 0;
+	  }
+	  if (strcmp(parsed_line.tokens[0], "antenna") == 0 && parsed_line.num_tokens != 5) {
+                fprintf(stderr, "error: antenna line has wrong number of arguments (line #%d)\n", line_number);
+                return 0;
+          }
+
 	  line_number++;
   }
   return 1;
@@ -233,8 +244,7 @@ int main(int argc, char* argv[]) {
   	return 1;
   }
 
-
-  
+  printf("%s", parsed_lines[1].tokens[1]);  
 
   puts("kover");
   return 0;
