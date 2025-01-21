@@ -124,7 +124,7 @@ int check_arg_valide(const char* arg){
 char* get_line(FILE* file, int ligne) {
     static char line[MAX_LENGTH];
     int current_line = 0;
-
+    rewind(file);
     while (fgets(line, sizeof(line), file) != NULL) {
         current_line++;
         if (current_line == ligne) {
@@ -132,7 +132,6 @@ char* get_line(FILE* file, int ligne) {
             return line;
         }
     }
-    rewind(file);
     return NULL;
 }
 
@@ -167,10 +166,10 @@ int verif_last(){
 }
 
 int verification_in(FILE *file){
-  if (verif_first() == 0){
+  if (verif_first(file) == 0){
 	return 0;
   }
-  if (verif_last() == 0){
+  if (verif_last(file) == 0){
   	return 0;
   }
   return 1;
@@ -189,6 +188,13 @@ int main(int argc, char* argv[]) {
   if(!verification_in(stdin)){
   	return 1;
   }
+
+  char une_ligne[MAX_LENGTH];
+  char *token;
+
+  char *line = get_line(stdin, 2);
+  printf("%s", line);
+
   puts("kover");
   return 0;
 }
