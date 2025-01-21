@@ -214,12 +214,6 @@ int main(int argc, char* argv[]) {
   	return 1;
   }
 
-  //char une_ligne[MAX_LENGTH];
-  //char *token;
-  
- // char *line = get_line(stdin, 2);
-  //printf("%s", line);
-
   puts("kover");
   return 0;
 }
