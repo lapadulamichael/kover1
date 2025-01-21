@@ -51,6 +51,7 @@ A scene is a text stream that must satisfy the following syntax:\n\
 // The maximum lenght of a token in a line
 #define MAX_TOKEN_LENGTH 10
 
+#define DELIMS " "
 // Types
 // -----
 
@@ -165,11 +166,35 @@ int verif_last(){
   return 1;  
 }
 
+int verif_type(FILE *file) {
+  rewind(file);
+  int count = get_number_of_lines(file) - 1;
+  int line_number = 2;
+  while(line_number < count) {
+	  char *line = get_line(file, line_number);
+	  char une_ligne[MAX_LENGTH];
+	  char *token;
+
+	  strcpy(une_ligne, line);
+	  token = strtok(une_ligne, DELIMS);
+	  if (strcmp(token, "building") && strcmp(token, "antenna") != 0) {
+ 	  	fprintf(stderr, "error: unrecognized line (line #%d)", line_number);
+		return 0;
+	  }
+
+	  line_number++;
+  }
+  return 1;
+}
+
 int verification_in(FILE *file){
   if (verif_first(file) == 0){
 	return 0;
   }
   if (verif_last(file) == 0){
+  	return 0;
+  }
+  if (verif_type(file) == 0) {
   	return 0;
   }
   return 1;
@@ -189,11 +214,11 @@ int main(int argc, char* argv[]) {
   	return 1;
   }
 
-  char une_ligne[MAX_LENGTH];
-  char *token;
-
-  char *line = get_line(stdin, 2);
-  printf("%s", line);
+  //char une_ligne[MAX_LENGTH];
+  //char *token;
+  
+ // char *line = get_line(stdin, 2);
+  //printf("%s", line);
 
   puts("kover");
   return 0;

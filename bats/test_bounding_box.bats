@@ -61,7 +61,6 @@ setup() {
 }
 
 @test "kover bounding-box reports an error when a line is unrecognized" {
-  skip
   run kover bounding-box < "$examples_dir"/unrecognized_line.invalid
   [ "$status" -eq 1 ]
   assert_output "error: unrecognized line (line #2)"
