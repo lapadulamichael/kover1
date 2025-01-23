@@ -261,6 +261,22 @@ int verification_in(FILE *file){
   return 1;
 }
 
+int exec_subcommand(const char* arg) {
+  if (strcmp(arg, "help") == 0) {
+        printf("%s", HELP);
+        return 1;
+  }
+  else if(strcmp(arg, "bouding-box") == 0) {
+	return 0;
+  }
+  else if(strcmp(arg, "describe") == 0) {
+  	return 0;
+  }
+  else if(strcmp(arg, "summarize") == 0) {
+  	return 0;
+  }
+}
+
 int main(int argc, char* argv[]) {
   if (argc < 2) {
 	  fprintf(stderr, "error: subcommand is mandatory\n");
@@ -270,20 +286,16 @@ int main(int argc, char* argv[]) {
 	  fprintf(stderr, "error: subcommand '%s' is not recognized\n", argv[1]);
   	  return 1;
   }
-  //verifications debut/fin
-  if (!verification_in(stdin)){
-  	return 1;
+  if (strcmp(argv[1], "help") != 0) {
+  	//verifications debut/fin
+  	if (!verification_in(stdin)){
+  		return 1;
+  	}
   }
-
-  if 
-  //printf("%s", parsed_lines[0].tokens[1]);
-  //printf("%s", parsed_lines[1].tokens[1]);
-
-  printf("%d", scene.buildings[1].y);
-  printf("%d", scene.buildings[0].w);  
-  printf("%d", scene.antennas[0].y);
-  printf("%d", scene.antennas[1].r);
-  printf("%d", scene.buildings[2].h);
+  
+  if(!exec_subcommand(argv[1])) {
+  	return 0;
+  }
 
   puts("kover");
   return 0;

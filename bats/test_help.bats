@@ -10,7 +10,6 @@ setup() {
 # ------------
 
 @test "kover help prints the usage on stdout" {
-  skip
   run kover help
   assert_success
   assert_line --index 0 "Usage: kover SUBCOMMAND"
