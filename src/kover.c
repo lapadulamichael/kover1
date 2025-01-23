@@ -87,7 +87,7 @@ struct Antenna {
 struct Scene {
   // The number of building in the scene
   unsigned int num_buildings;
-  // The buildings of the scene
+ // The buildings of the scene
   struct Building buildings[NUM_MAX_BUILDINGS];
   // The number of antennas in the scene
   unsigned int num_antennas;
@@ -106,7 +106,8 @@ struct ParsedLine {
 };
 
 struct ParsedLine parsed_lines[MAX_PARSED_LINES];
-
+struct Building buildings[NUM_MAX_BUILDINGS];
+struct Antenna antennas[NUM_MAX_ANTENNAS];
 // Main function
 // -------------
 
@@ -186,6 +187,31 @@ int parse_line(const char *line, int line_number, struct ParsedLine *parsed_line
 
 }
 
+int build_building(struct ParsedLine parsed_line, int line_number) {
+	struct Building newBuilding;
+	strncpy(newBuilding.id, parsed_line.tokens[1], MAX_LENGTH_ID -1);
+        int temp = atoi(parsed_line.tokens[2]);
+        newBuilding.x = temp;
+        temp = atoi(parsed_line.tokens[3]);
+        newBuilding.y = temp;
+        temp = atoi(parsed_line.tokens[4]);
+        newBuilding.w = temp;
+        temp = atoi(parsed_line.tokens[5]);
+        newBuilding.h = temp;
+        buildings[line_number - 2] = newBuilding;
+}
+
+int build_antenna(struct ParsedLine parsed_line, int line_number) {
+	struct Antenna newAntenna;
+        strncpy(newAntenna.id, parsed_line.tokens[1], MAX_LENGTH_ID -1);
+        int temp = atoi(parsed_line.tokens[2]);
+        newAntenna.x = temp;
+        temp = atoi(parsed_line.tokens[3]);
+        newAntenna.y = temp;
+        temp = atoi(parsed_line.tokens[4]);
+        newAntenna.r = temp;
+}
+
 int verif_type(FILE *file) {
   rewind(file);
   int count = get_number_of_lines(file) - 1;
@@ -195,23 +221,26 @@ int verif_type(FILE *file) {
 
 	  struct ParsedLine parsed_line;
 	  parse_line(line, line_number, &parsed_line);
-	  parsed_lines[line_number - 1] = parsed_line;
+	  parsed_lines[line_number - 2] = parsed_line;
 
-
-	  if (strcmp(parsed_line.tokens[0], "building") != 0 &&
-	      strcmp(parsed_line.tokens[0], "antenna") != 0) {
-		fprintf(stderr, "error: unrecognized line (line #%d)\n", line_number);
-	  	return 0;
+	  if (strcmp(parsed_line.tokens[0], "building") == 0) {
+	  	if (parsed_line.num_tokens != 6) {
+              		fprintf(stderr, "error: building line has wrong number of arguments (line #%d)\n", line_number);
+                	return 0;
+		}
+		build_building(parsed_line, line_number);
 	  }
-	  if (strcmp(parsed_line.tokens[0], "building") == 0 && parsed_line.num_tokens != 6) {
-	  	fprintf(stderr, "error: building line has wrong number of arguments (line #%d)\n", line_number);
-		return 0;
-	  }
-	  if (strcmp(parsed_line.tokens[0], "antenna") == 0 && parsed_line.num_tokens != 5) {
-                fprintf(stderr, "error: antenna line has wrong number of arguments (line #%d)\n", line_number);
-                return 0;
+	  else if (strcmp(parsed_line.tokens[0], "antenna") == 0) {
+                if (parsed_line.num_tokens != 5) {
+                        fprintf(stderr, "error: antenna line has wrong number of arguments (line #%d)\n", line_number);
+                        return 0;
+                }
+		build_antenna(parsed_line, line_number);
           }
-
+	  else {
+		fprintf(stderr, "error: unrecognized line (line #%d)\n", line_number);
+                return 0;
+	  }
 	  line_number++;
   }
   return 1;
@@ -243,8 +272,12 @@ int main(int argc, char* argv[]) {
   if(!verification_in(stdin)){
   	return 1;
   }
+  
+  printf("%s", parsed_lines[0].tokens[1]);
+  printf("%s", parsed_lines[1].tokens[1]);
 
-  printf("%s", parsed_lines[1].tokens[1]);  
+  printf("%d", buildings[1].y);
+  printf("%d", buildings[0].w);  
 
   puts("kover");
   return 0;
