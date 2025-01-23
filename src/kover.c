@@ -50,10 +50,9 @@ A scene is a text stream that must satisfy the following syntax:\n\
 #define MAX_NUM_TOKENS 6
 // The maximum lenght of a token in a line
 #define MAX_TOKEN_LENGTH 10
-// The maximum amount of elements in a scene
-#define MAX_PARSED_LINES 200
 
 #define DELIMS " "
+
 // Types
 // -----
 
@@ -105,9 +104,6 @@ struct ParsedLine {
   int line_number;
 };
 
-struct ParsedLine parsed_lines[MAX_PARSED_LINES];
-struct Building buildings[NUM_MAX_BUILDINGS];
-struct Antenna antennas[NUM_MAX_ANTENNAS];
 // Main function
 // -------------
 
@@ -117,6 +113,9 @@ struct Antenna antennas[NUM_MAX_ANTENNAS];
  * @param argc  The number of arguments
  * @param argv  The arguments
  */
+
+struct Scene scene;
+
 int check_arg_valide(const char* arg){
 	if (strcmp(arg, "bounding-box") != 0 &&
       		strcmp(arg, "describe") != 0 &&
@@ -187,8 +186,9 @@ int parse_line(const char *line, int line_number, struct ParsedLine *parsed_line
 
 }
 
-int build_building(struct ParsedLine parsed_line, int line_number) {
+int build_building(struct ParsedLine parsed_line) {
 	struct Building newBuilding;
+	scene.num_buildings++;
 	strncpy(newBuilding.id, parsed_line.tokens[1], MAX_LENGTH_ID -1);
         int temp = atoi(parsed_line.tokens[2]);
         newBuilding.x = temp;
@@ -198,11 +198,12 @@ int build_building(struct ParsedLine parsed_line, int line_number) {
         newBuilding.w = temp;
         temp = atoi(parsed_line.tokens[5]);
         newBuilding.h = temp;
-        buildings[line_number - 2] = newBuilding;
+        scene.buildings[scene.num_buildings - 1] = newBuilding;
 }
 
-int build_antenna(struct ParsedLine parsed_line, int line_number) {
+int build_antenna(struct ParsedLine parsed_line) {
 	struct Antenna newAntenna;
+	scene.num_antennas++;
         strncpy(newAntenna.id, parsed_line.tokens[1], MAX_LENGTH_ID -1);
         int temp = atoi(parsed_line.tokens[2]);
         newAntenna.x = temp;
@@ -210,32 +211,33 @@ int build_antenna(struct ParsedLine parsed_line, int line_number) {
         newAntenna.y = temp;
         temp = atoi(parsed_line.tokens[4]);
         newAntenna.r = temp;
+	scene.antennas[scene.num_antennas -1] = newAntenna;
 }
 
 int verif_type(FILE *file) {
   rewind(file);
   int count = get_number_of_lines(file) - 1;
   int line_number = 2;
+
   while(line_number < count) {
 	  char *line = get_line(file, line_number);
 
 	  struct ParsedLine parsed_line;
 	  parse_line(line, line_number, &parsed_line);
-	  parsed_lines[line_number - 2] = parsed_line;
-
+	  
 	  if (strcmp(parsed_line.tokens[0], "building") == 0) {
 	  	if (parsed_line.num_tokens != 6) {
               		fprintf(stderr, "error: building line has wrong number of arguments (line #%d)\n", line_number);
                 	return 0;
 		}
-		build_building(parsed_line, line_number);
+		build_building(parsed_line);
 	  }
 	  else if (strcmp(parsed_line.tokens[0], "antenna") == 0) {
                 if (parsed_line.num_tokens != 5) {
                         fprintf(stderr, "error: antenna line has wrong number of arguments (line #%d)\n", line_number);
                         return 0;
                 }
-		build_antenna(parsed_line, line_number);
+		build_antenna(parsed_line);
           }
 	  else {
 		fprintf(stderr, "error: unrecognized line (line #%d)\n", line_number);
@@ -272,12 +274,16 @@ int main(int argc, char* argv[]) {
   if(!verification_in(stdin)){
   	return 1;
   }
-  
-  printf("%s", parsed_lines[0].tokens[1]);
-  printf("%s", parsed_lines[1].tokens[1]);
 
-  printf("%d", buildings[1].y);
-  printf("%d", buildings[0].w);  
+  //build_scene();
+  //printf("%s", parsed_lines[0].tokens[1]);
+  //printf("%s", parsed_lines[1].tokens[1]);
+
+  printf("%d", scene.buildings[1].y);
+  printf("%d", scene.buildings[0].w);  
+  printf("%d", scene.antennas[0].y);
+  printf("%d", scene.antennas[1].r);
+  printf("%d", scene.buildings[2].h);
 
   puts("kover");
   return 0;
