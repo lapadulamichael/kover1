@@ -271,11 +271,11 @@ int main(int argc, char* argv[]) {
   	  return 1;
   }
   //verifications debut/fin
-  if(!verification_in(stdin)){
+  if (!verification_in(stdin)){
   	return 1;
   }
 
-  //build_scene();
+  if 
   //printf("%s", parsed_lines[0].tokens[1]);
   //printf("%s", parsed_lines[1].tokens[1]);
 
