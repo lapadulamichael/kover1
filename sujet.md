@@ -440,9 +440,21 @@ permet de vous identifier comme auteur de *commits*, en y indiquant vos
 **véritables** prénom, nom et courriel.
 
 Les messages de *commit* doivent suivre [la convention de Chris
-Beams](https://chris.beams.io/posts/git-commit/), adaptée au français. Vous
-pouvez vous inspirer des messages de *commit* utilisés dans tous les dépôts
-partagés par l'enseignant dans le cadre du cours.
+Beams](https://chris.beams.io/posts/git-commit/), adaptée au français:
+
+1. Séparer le sujet (la première ligne) du corps (le reste du message) par une
+   ligne vide
+2. Limiter le sujet à 50 caractères
+3. Commencer le message par une lettre majuscule
+4. Ne pas terminer le sujet avec un point
+5. Utiliser un verbe à l'indicatif présent comme premier mot du sujet
+6. Limiter les lignes du corps du message à 72 caractères
+7. Utiliser le corps pour expliquer *ce que* (*what*) la modification apporte
+   et *pourquoi* (*why*) elle apporte cette modification, plutôt que *comment*
+   (*how*) elle apporte une modification
+
+Vous pouvez vous inspirer des messages de *commit* utilisés dans tous les
+dépôts partagés par l'enseignant dans le cadre du cours.
 
 Finalement, n'oubliez pas d'inclure un fichier `.gitignore` en fonction de
 votre environnement de développement. Aussi, assurez-vous de ne pas versionner
