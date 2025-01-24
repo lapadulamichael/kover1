@@ -154,7 +154,6 @@ setup() {
 # --------------
 
 @test "kover describe reports an error when two antennas have the same position" {
-  skip
   run kover describe < "$examples_dir"/2a_same_position.invalid
   [ "$status" -eq 1 ]
   assert_output "error: antennas a1 and a2 have the same position"

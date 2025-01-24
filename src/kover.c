@@ -351,7 +351,7 @@ int overlaps(struct Building b1, struct Building b2) {
 	return overlapX && overlapY;
 }
 
-int verif_overlap_buildings () {
+int verif_overlap_buildings() {
 	for (int i = 0; i < scene.num_buildings; i++) {
 		for (int j = i + 1; j < scene.num_buildings; j++) {
 			if (strcmp(scene.buildings[i].id, scene.buildings[j].id) == 0) {
@@ -368,6 +368,20 @@ int verif_overlap_buildings () {
 	return 1;
 }
 
+int verif_posantenna() {
+        for (int i = 0; i < scene.num_antennas; i++) {
+                for (int j = i + 1; j < scene.num_antennas; j++) {
+                        if ((scene.antennas[i].x == scene.antennas[j].x)
+				       	&& (scene.antennas[i].y == scene.antennas[j].y))  {
+                                fprintf(stderr, "error: antennas %s and %s have the same position\n",
+					       	scene.antennas[i].id, scene.antennas[j].id);
+                                return 0;
+                        }
+		}
+	}
+	return 1;
+}
+
 int verification_in(FILE *file){
   if (verif_first(file) == 0){
 	return 0;
@@ -379,6 +393,9 @@ int verification_in(FILE *file){
   	return 0;
   }
   if (verif_overlap_buildings() == 0){
+  	return 0;
+  }
+  if (verif_posantenna() == 0) {
   	return 0;
   }
   return 1;
