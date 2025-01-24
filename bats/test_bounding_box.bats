@@ -17,35 +17,30 @@ setup() {
 }
 
 @test "kover bounding-box runs correctly on a scene with 1 building" {
-  skip
   run kover bounding-box < "$examples_dir"/1b.scene
   assert_success
   assert_output "bounding box [-1, 1] x [-1, 1]"
 }
 
 @test "kover bounding-box runs correctly on a scene with 2 buildings" {
-  skip
   run kover bounding-box < "$examples_dir"/2b.scene
   assert_success
   assert_output "bounding box [-1, 7] x [-1, 11]"
 }
 
 @test "kover bounding-box runs correctly on a scene with 1 antenna" {
-  skip
   run kover bounding-box < "$examples_dir"/1a.scene
   assert_success
   assert_output "bounding box [-1, 1] x [-1, 1]"
 }
 
 @test "kover bounding-box runs correctly on a scene with 2 antennas" {
-  skip
   run kover bounding-box < "$examples_dir"/2a.scene
   assert_success
   assert_output "bounding box [-3, 7] x [-2, 8]"
 }
 
 @test "kover bounding-box runs correctly on a scene with 1 building and 1 antenna" {
-  skip
   run kover bounding-box < "$examples_dir"/1b1a.scene
   assert_success
   assert_output "bounding box [-3, 7] x [-2, 8]"

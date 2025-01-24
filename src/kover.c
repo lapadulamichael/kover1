@@ -451,13 +451,78 @@ void describe() {
                                 scene.antennas[i].y, scene.antennas[i].r);
         }
 }
+int cote_ouest() {
+	int min = scene.buildings[0].x - scene.buildings[0].w;
+	for (int i = 1; i < scene.num_buildings; i++) {
+		if ((scene.buildings[i].x - scene.buildings[i].w) < min) {
+			min = scene.buildings[i].x - scene.buildings[i].w;
+		}
+	}
+	for (int i = 0; i < scene.num_antennas; i++) {
+                if ((scene.antennas[i].x - scene.antennas[i].r) < min) {
+                        min = scene.antennas[i].x - scene.antennas[i].r;
+                }
+        }
+	return min;
+}
+int cote_est() {
+        int min = scene.buildings[0].x + scene.buildings[0].w;
+        for (int i = 1; i < scene.num_buildings; i++) {
+                if ((scene.buildings[i].x + scene.buildings[i].w) > min) {
+                        min = scene.buildings[i].x + scene.buildings[i].w;
+                }
+        }
+        for (int i = 0; i < scene.num_antennas; i++) {
+                if ((scene.antennas[i].x + scene.antennas[i].r) > min) {
+                        min = scene.antennas[i].x + scene.antennas[i].r;
+                }
+        }
+        return min;
+} 
+int cote_nord() {
+        int min = scene.buildings[0].y + scene.buildings[0].h;
+        for (int i = 1; i < scene.num_buildings; i++) {
+                if ((scene.buildings[i].y + scene.buildings[i].h) > min) {
+                        min = scene.buildings[i].y + scene.buildings[i].h;
+                }
+        }
+        for (int i = 0; i < scene.num_antennas; i++) {
+                if ((scene.antennas[i].y + scene.antennas[i].r) > min) {
+                        min = scene.antennas[i].y + scene.antennas[i].r;
+                }
+        }
+        return min;
+} 
+int cote_sud() {
+        int min = scene.buildings[0].y - scene.buildings[0].h;
+        for (int i = 1; i < scene.num_buildings; i++) {
+                if ((scene.buildings[i].y - scene.buildings[i].h) < min) {
+                        min = scene.buildings[i].y - scene.buildings[i].h;
+                }
+        }
+        for (int i = 0; i < scene.num_antennas; i++) {
+                if ((scene.antennas[i].y - scene.antennas[i].r) < min) {
+                        min = scene.antennas[i].y - scene.antennas[i].r;
+                }
+        }
+        return min;
+} 
+void bounding_box() {
+	int gauche = cote_ouest();
+	int droite = cote_est();
+	int bas = cote_sud();
+	int haut = cote_nord();
+
+	fprintf(stdout, "bounding box [%d, %d] x [%d, %d]\n", gauche, droite, bas, haut);
+}
 
 int exec_subcommand(const char* arg) {
   if (strcmp(arg, "help") == 0) {
         printf("%s", HELP);
         return 1;
   }
-  else if(strcmp(arg, "bouding-box") == 0) {
+  else if(strcmp(arg, "bounding-box") == 0) {
+	bounding_box();
 	return 0;
   }
   else if(strcmp(arg, "describe") == 0) {
