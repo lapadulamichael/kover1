@@ -10,42 +10,36 @@ setup() {
 # ------------
 
 @test "kover summarize runs correctly on an empty scene" {
-  skip
   run kover summarize < "$examples_dir"/empty.scene
   assert_success
   assert_output "An empty scene"
 }
 
 @test "kover summarize runs correctly on a scene with 1 building" {
-  skip
   run kover summarize < "$examples_dir"/1b.scene
   assert_success
   assert_output "A scene with 1 building"
 }
 
 @test "kover summarize runs correctly on a scene with 2 buildings" {
-  skip
   run kover summarize < "$examples_dir"/2b.scene
   assert_success
   assert_output "A scene with 2 buildings"
 }
 
 @test "kover summarize runs correctly on a scene with 1 antenna" {
-  skip
   run kover summarize < "$examples_dir"/1a.scene
   assert_success
   assert_output "A scene with 1 antenna"
 }
 
 @test "kover summarize runs correctly on a scene with 2 antennas" {
-  skip
   run kover summarize < "$examples_dir"/2a.scene
   assert_success
   assert_output "A scene with 2 antennas"
 }
 
 @test "kover summarize runs correctly on a scene with 1 building and 1 antenna" {
-  skip
   run kover summarize < "$examples_dir"/1b1a.scene
   assert_success
   assert_output "A scene with 1 building and 1 antenna"

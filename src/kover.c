@@ -261,6 +261,43 @@ int verification_in(FILE *file){
   return 1;
 }
 
+int summarize() {
+	if (scene.num_buildings == 0) {
+		if (scene.num_antennas == 0) {
+			fprintf(stdout, "An empty scene\n");
+		}
+		else if (scene.num_antennas == 1) {
+			fprintf(stdout, "A scene with 1 antenna\n");
+		}
+		else {
+			fprintf(stdout, "A scene with %d antennas\n", scene.num_antennas);
+                }
+	}
+	else if (scene.num_buildings == 1) {
+		if (scene.num_antennas == 0) {
+			fprintf(stdout, "A scene with 1 building\n");
+		}
+		else if (scene.num_antennas == 1) {
+			fprintf(stdout, "A scene with 1 building and 1 antenna\n");
+		}
+		else {
+			fprintf(stdout, "A scene with 1 building and %d antennas\n", scene.num_antennas);
+		}
+	}
+	else {
+		if (scene.num_antennas == 0) {
+			fprintf(stdout, "A scene with %d buildings\n", scene.num_buildings);
+		}
+		else if (scene.num_antennas == 1) {
+			fprintf(stdout, "A scene with %d buildings and 1 antenna", scene.num_buildings);
+		}
+		else {
+			fprintf(stdout, "A scene with %d buildings and %d antennas\n",
+				       	scene.num_buildings, scene.num_antennas);
+		}
+	}
+}
+
 int exec_subcommand(const char* arg) {
   if (strcmp(arg, "help") == 0) {
         printf("%s", HELP);
@@ -270,10 +307,12 @@ int exec_subcommand(const char* arg) {
 	return 0;
   }
   else if(strcmp(arg, "describe") == 0) {
-  	return 0;
+  	//describe();
+	return 0;
   }
   else if(strcmp(arg, "summarize") == 0) {
-  	return 0;
+  	summarize();
+	return 0;
   }
 }
 
@@ -296,7 +335,5 @@ int main(int argc, char* argv[]) {
   if(!exec_subcommand(argv[1])) {
   	return 0;
   }
-
-  puts("kover");
   return 0;
 }
