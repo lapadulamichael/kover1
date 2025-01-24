@@ -186,33 +186,122 @@ int parse_line(const char *line, int line_number, struct ParsedLine *parsed_line
 
 }
 
-int build_building(struct ParsedLine parsed_line) {
+int verif_id(char* id, int line_number) {
+	char* temp = id;
+	while (*id) {
+		if (!isalpha(*id) && !isdigit(*id)) {
+			fprintf(stderr, "error: invalid identifier \"%s\" (line #%d)\n", temp, line_number);
+			return 0;
+        	}
+        	id++;
+	}
+	return 1;
+}
+
+int verif_posint(char* arg) {
+	int temp = atoi(arg);
+	if (temp < 0) {
+		return 0;
+	}
+        return 1;
+}
+int verif_int(char* arg) {
+	if (arg[0] == '0' && arg[1] != '\0') {
+		return 0;
+	}
+	char* temp = arg;
+        while (*arg) {
+                if (!isdigit(*arg) && *arg != '-') {
+                        return 0;
+                }
+        	arg++;
+        }
+	return 1;
+}
+int verif_x_y(char* arg, int line_number) {
+	if (!verif_int(arg)){
+		fprintf(stderr, "error: invalid integer \"%s\" (line #%d)\n", arg, line_number);
+		return 0;
+	}
+	return 1;
+}
+int verif_w_h_r(char* arg, int line_number) {
+	if (verif_int(arg)) {
+		if(verif_posint(arg)) {
+			return 1;
+		}
+	}	
+	fprintf(stderr, "error: invalid positive integer \"%s\" (line #%d)\n", arg, line_number);
+	return 0;
+}
+int build_building(struct ParsedLine parsed_line, int line_number) {
 	struct Building newBuilding;
 	scene.num_buildings++;
+
 	strncpy(newBuilding.id, parsed_line.tokens[1], MAX_LENGTH_ID -1);
+	if(!verif_id(newBuilding.id, line_number)) {
+		return 0;
+	}
+
+	if(!verif_x_y(parsed_line.tokens[2], line_number)) {
+		return 0;
+	}
         int temp = atoi(parsed_line.tokens[2]);
         newBuilding.x = temp;
+	
+	if(!verif_x_y(parsed_line.tokens[3], line_number)) {
+                return 0;
+        }
         temp = atoi(parsed_line.tokens[3]);
+	
+	if(!verif_w_h_r(parsed_line.tokens[4], line_number)) {
+                return 0;
+        }
         newBuilding.y = temp;
         temp = atoi(parsed_line.tokens[4]);
         newBuilding.w = temp;
+	
+	if(!verif_w_h_r(parsed_line.tokens[5], line_number)) {
+                return 0;
+        }
         temp = atoi(parsed_line.tokens[5]);
         newBuilding.h = temp;
-        scene.buildings[scene.num_buildings - 1] = newBuilding;
+        
+	scene.buildings[scene.num_buildings - 1] = newBuilding;
+	return 1;
 }
 
-int build_antenna(struct ParsedLine parsed_line) {
+int build_antenna(struct ParsedLine parsed_line, int line_number) {
 	struct Antenna newAntenna;
 	scene.num_antennas++;
-        strncpy(newAntenna.id, parsed_line.tokens[1], MAX_LENGTH_ID -1);
+        
+	strncpy(newAntenna.id, parsed_line.tokens[1], MAX_LENGTH_ID -1);
+	if(!verif_id(newAntenna.id, line_number)) {
+		return 0;
+	}
+        
+	if(!verif_x_y(parsed_line.tokens[2], line_number)) {
+                return 0;
+        }
         int temp = atoi(parsed_line.tokens[2]);
         newAntenna.x = temp;
+	
+	if(!verif_x_y(parsed_line.tokens[3], line_number)) {
+                return 0;
+        }
         temp = atoi(parsed_line.tokens[3]);
         newAntenna.y = temp;
+	
+	if(!verif_w_h_r(parsed_line.tokens[4], line_number)) {
+                return 0;
+        }
         temp = atoi(parsed_line.tokens[4]);
         newAntenna.r = temp;
+	
 	scene.antennas[scene.num_antennas -1] = newAntenna;
+	return 1;
 }
+
 
 int verif_type(FILE *file) {
   rewind(file);
@@ -230,14 +319,18 @@ int verif_type(FILE *file) {
               		fprintf(stderr, "error: building line has wrong number of arguments (line #%d)\n", line_number);
                 	return 0;
 		}
-		build_building(parsed_line);
+		if (!build_building(parsed_line, line_number)) {
+			return 0;
+		}
 	  }
 	  else if (strcmp(parsed_line.tokens[0], "antenna") == 0) {
                 if (parsed_line.num_tokens != 5) {
                         fprintf(stderr, "error: antenna line has wrong number of arguments (line #%d)\n", line_number);
                         return 0;
                 }
-		build_antenna(parsed_line);
+		if(!build_antenna(parsed_line, line_number)){
+			return 0;
+		}
           }
 	  else {
 		fprintf(stderr, "error: unrecognized line (line #%d)\n", line_number);

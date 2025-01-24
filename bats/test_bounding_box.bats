@@ -97,35 +97,30 @@ setup() {
 }
 
 @test "kover bounding-box reports an error when a building line has an invalid identifier" {
-  skip
   run kover bounding-box < "$examples_dir"/1b_wrong_id.invalid
   [ "$status" -eq 1 ]
   assert_output 'error: invalid identifier "b^" (line #2)'
 }
 
 @test "kover bounding-box reports an error when a building line has an invalid x" {
-  skip
   run kover bounding-box < "$examples_dir"/1b_wrong_x.invalid
   [ "$status" -eq 1 ]
   assert_output 'error: invalid integer "a" (line #2)'
 }
 
 @test "kover bounding-box reports an error when a building line has an invalid y" {
-  skip
   run kover bounding-box < "$examples_dir"/1b_wrong_y.invalid
   [ "$status" -eq 1 ]
   assert_output 'error: invalid integer "02" (line #2)'
 }
 
 @test "kover bounding-box reports an error when a building line has an invalid w" {
-  skip
   run kover bounding-box < "$examples_dir"/1b_wrong_w.invalid
   [ "$status" -eq 1 ]
   assert_output 'error: invalid positive integer "c" (line #2)'
 }
 
 @test "kover bounding-box reports an error when a building line has an invalid h" {
-  skip
   run kover bounding-box < "$examples_dir"/1b_wrong_h.invalid
   [ "$status" -eq 1 ]
   assert_output 'error: invalid positive integer "-2" (line #2)'
@@ -148,28 +143,24 @@ setup() {
 }
 
 @test "kover bounding-box reports an error when an antenna line has an invalid identifier" {
-  skip
   run kover bounding-box < "$examples_dir"/1a_wrong_id.invalid
   [ "$status" -eq 1 ]
   assert_output 'error: invalid identifier "a^" (line #2)'
 }
 
 @test "kover bounding-box reports an error when a antenna line has an invalid x" {
-  skip
   run kover bounding-box < "$examples_dir"/1a_wrong_x.invalid
   [ "$status" -eq 1 ]
   assert_output 'error: invalid integer "00" (line #2)'
 }
 
 @test "kover bounding-box reports an error when a antenna line has an invalid y" {
-  skip
   run kover bounding-box < "$examples_dir"/1a_wrong_y.invalid
   [ "$status" -eq 1 ]
   assert_output 'error: invalid integer "2t" (line #2)'
 }
 
 @test "kover bounding-box reports an error when a antenna line has an invalid r" {
-  skip
   run kover bounding-box < "$examples_dir"/1a_wrong_r.invalid
   [ "$status" -eq 1 ]
   assert_output 'error: invalid positive integer "-1" (line #2)'
