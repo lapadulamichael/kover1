@@ -401,42 +401,55 @@ int verification_in(FILE *file){
   return 1;
 }
 
+void no_buildings() {
+	if (scene.num_antennas == 0) {
+                        fprintf(stdout, "An empty scene\n");
+                }
+                else if (scene.num_antennas == 1) {
+                        fprintf(stdout, "A scene with 1 antenna\n");
+                }
+                else {
+                        fprintf(stdout, "A scene with %d antennas\n", scene.num_antennas);
+                }
+}
+
+void one_building() {
+	if (scene.num_antennas == 0) {
+                        fprintf(stdout, "A scene with 1 building\n");
+                }
+                else if (scene.num_antennas == 1) {
+                        fprintf(stdout, "A scene with 1 building and 1 antenna\n");
+                }
+                else {
+                        fprintf(stdout, "A scene with 1 building and %d antennas\n", scene.num_antennas);
+                }
+}
+
+void many_buildings() {
+	if (scene.num_antennas == 0) {
+                        fprintf(stdout, "A scene with %d buildings\n", scene.num_buildings);
+                }
+                else if (scene.num_antennas == 1) {
+                        fprintf(stdout, "A scene with %d buildings and 1 antenna", scene.num_buildings);
+                }
+                else {
+                        fprintf(stdout, "A scene with %d buildings and %d antennas\n",
+                                        scene.num_buildings, scene.num_antennas);
+                }
+}
+
 void summarize() {
 	if (scene.num_buildings == 0) {
-		if (scene.num_antennas == 0) {
-			fprintf(stdout, "An empty scene\n");
-		}
-		else if (scene.num_antennas == 1) {
-			fprintf(stdout, "A scene with 1 antenna\n");
-		}
-		else {
-			fprintf(stdout, "A scene with %d antennas\n", scene.num_antennas);
-                }
+		no_buildings();
 	}
 	else if (scene.num_buildings == 1) {
-		if (scene.num_antennas == 0) {
-			fprintf(stdout, "A scene with 1 building\n");
-		}
-		else if (scene.num_antennas == 1) {
-			fprintf(stdout, "A scene with 1 building and 1 antenna\n");
-		}
-		else {
-			fprintf(stdout, "A scene with 1 building and %d antennas\n", scene.num_antennas);
-		}
+		one_building();
 	}
 	else {
-		if (scene.num_antennas == 0) {
-			fprintf(stdout, "A scene with %d buildings\n", scene.num_buildings);
-		}
-		else if (scene.num_antennas == 1) {
-			fprintf(stdout, "A scene with %d buildings and 1 antenna", scene.num_buildings);
-		}
-		else {
-			fprintf(stdout, "A scene with %d buildings and %d antennas\n",
-				       	scene.num_buildings, scene.num_antennas);
-		}
+		many_buildings();
 	}
 }
+
 int sort_type;
 
 int sort_buildings_antennas(const void *a, const void *b) {
