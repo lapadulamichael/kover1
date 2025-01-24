@@ -420,33 +420,36 @@ void summarize() {
 		}
 	}
 }
+int sort_type;
 
-int sort_buildings(const void *a, const void *b) {
-	const struct Building *building_a = (const struct Building *)a;
-    	const struct Building *building_b = (const struct Building *)b;
-    	return strcmp(building_a->id, building_b->id);
-}
-
-int sort_antennas(const void *a, const void *b) {
-        const struct Antenna *antenna_a = (const struct Antenna *)a;
-        const struct Antenna *antenna_b = (const struct Antenna *)b;
-        return strcmp(antenna_a->id, antenna_b->id);
+int sort_buildings_antennas(const void *a, const void *b) {
+	if (sort_type == 0) {
+		const struct Building *building_a = (const struct Building *)a;
+    		const struct Building *building_b = (const struct Building *)b;
+    		return strcmp(building_a->id, building_b->id);
+	}
+	else if (sort_type == 1) {
+	        const struct Antenna *antenna_a = (const struct Antenna *)a;
+       		const struct Antenna *antenna_b = (const struct Antenna *)b;
+        	return strcmp(antenna_a->id, antenna_b->id);
+	}
 }
 
 void describe() {
-	qsort(scene.buildings, scene.num_buildings, sizeof(struct Building), sort_buildings);
+	sort_type = 0;
+	qsort(scene.buildings, scene.num_buildings, sizeof(struct Building), sort_buildings_antennas);
 	for (int i = 0; i < scene.num_buildings; i++) {
 		fprintf(stdout, "  building %s at %d %d with dimensions %d %d\n", 
 				scene.buildings[i].id, scene.buildings[i].x, 
 				scene.buildings[i].y, scene.buildings[i].w, scene.buildings[i].h);
 	}
-	qsort(scene.antennas, scene.num_antennas, sizeof(struct Antenna), sort_antennas);
+	sort_type = 1;
+	qsort(scene.antennas, scene.num_antennas, sizeof(struct Antenna), sort_buildings_antennas);
         for (int i = 0; i < scene.num_antennas; i++) {
                 fprintf(stdout, "  antenna %s at %d %d with range %d\n",
                                 scene.antennas[i].id, scene.antennas[i].x,
                                 scene.antennas[i].y, scene.antennas[i].r);
         }
-
 }
 
 int exec_subcommand(const char* arg) {
