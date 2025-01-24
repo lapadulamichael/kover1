@@ -127,17 +127,17 @@ int check_arg_valide(const char* arg){
 }
 
 char* get_line(FILE* file, int ligne) {
-    static char line[MAX_LENGTH];
-    int current_line = 0;
-    rewind(file);
-    while (fgets(line, sizeof(line), file) != NULL) {
-        current_line++;
-        if (current_line == ligne) {
-            line[strcspn(line, "\n")] = '\0';
-            return line;
-        }
-    }
-    return NULL;
+	static char line[MAX_LENGTH];
+    	int current_line = 0;
+    	rewind(file);
+   	while (fgets(line, sizeof(line), file) != NULL) {
+        	current_line++;
+        	if (current_line == ligne) {
+            		line[strcspn(line, "\n")] = '\0';
+            		return line;
+        	}
+    	}
+    	return NULL;
 }
 
 int get_number_of_lines(FILE* file) {
@@ -152,37 +152,37 @@ int get_number_of_lines(FILE* file) {
 }
 
 int verif_first(){
-  char *line = get_line(stdin, 1);
-  if (line == NULL || strcmp(line, "begin scene") != 0){
-          fprintf(stderr, "error: first line must be exactly 'begin scene'\n");
-          return 0;
-  }
-  return 1;
+  	char *line = get_line(stdin, 1);
+  	if (line == NULL || strcmp(line, "begin scene") != 0){
+          	fprintf(stderr, "error: first line must be exactly 'begin scene'\n");
+          	return 0;
+  	}
+  	return 1;
 }
 
 int verif_last(){
-  int count = get_number_of_lines(stdin);
-  char *line = get_line(stdin, count);
-  if (line == NULL || strcmp(line, "end scene") != 0){
-          fprintf(stderr, "error: last line must be exactly 'end scene'\n");
-          return 0;
-  }
-  return 1;  
+	int count = get_number_of_lines(stdin);
+  	char *line = get_line(stdin, count);
+  	if (line == NULL || strcmp(line, "end scene") != 0){
+          	fprintf(stderr, "error: last line must be exactly 'end scene'\n");
+          	return 0;
+  	}
+  	return 1;  
 }
 
 int parse_line(const char *line, int line_number, struct ParsedLine *parsed_line) {
-  char temp_line[MAX_LENGTH];
-  strcpy(temp_line, line);
+  	char temp_line[MAX_LENGTH];
+  	strcpy(temp_line, line);
 
-  parsed_line->num_tokens = 0;
-  parsed_line->line_number = line_number;
+  	parsed_line->num_tokens = 0;
+  	parsed_line->line_number = line_number;
 
-  char *token = strtok(temp_line, DELIMS);
-  while (token != NULL) {
-	strncpy(parsed_line->tokens[parsed_line->num_tokens], token, MAX_TOKEN_LENGTH - 1);
-	parsed_line->num_tokens++;
-	token = strtok(NULL, DELIMS);
-  }
+  	char *token = strtok(temp_line, DELIMS);
+  	while (token != NULL) {
+		strncpy(parsed_line->tokens[parsed_line->num_tokens], token, MAX_TOKEN_LENGTH - 1);
+		parsed_line->num_tokens++;
+		token = strtok(NULL, DELIMS);
+  	}
 }
 
 int verif_id(char* id, int line_number) {
@@ -334,27 +334,27 @@ int classify_type(char *type_token, char **type, int *token_num, int line_number
 }
 
 int verif_type(FILE *file) {
-  rewind(file);
-  int count = get_number_of_lines(file) - 1;
-  int line_number = 2;
+  	rewind(file);
+  	int count = get_number_of_lines(file) - 1;
+  	int line_number = 2;
 
-  while(line_number < count) {
-	  char *line = get_line(file, line_number);
-	  char *type;
-	  int token_num;
-	  struct ParsedLine parsed_line;
-	  parse_line(line, line_number, &parsed_line);
+  	while(line_number < count) {
+	  	char *line = get_line(file, line_number);
+	  	char *type;
+	  	int token_num;
+	  	struct ParsedLine parsed_line;
+	  	parse_line(line, line_number, &parsed_line);
 
-	  if (!classify_type(parsed_line.tokens[0], &type, &token_num, line_number)) {
-        	return 0;	
-	  }
+	  	if (!classify_type(parsed_line.tokens[0], &type, &token_num, line_number)) {
+		  	return 0;	
+	  	}
 
-	  if (!verif_num_arg(parsed_line, type, token_num, line_number)) {
-		  return 0;
-	  }
-	  line_number++;
-  }
-  return 1;
+	  	if (!verif_num_arg(parsed_line, type, token_num, line_number)) {
+		  	return 0;
+	  	}
+	  	line_number++;
+  	}
+  	return 1;
 }
 
 int abs(int value) {
@@ -400,59 +400,59 @@ int verif_posantenna() {
 }
 
 int verification_in(FILE *file){
-  if (verif_first(file) == 0){
-	return 0;
-  }
-  if (verif_last(file) == 0){
-  	return 0;
-  }
-  if (verif_type(file) == 0) {
-  	return 0;
-  }
-  if (verif_overlap_buildings() == 0){
-  	return 0;
-  }
-  if (verif_posantenna() == 0) {
-  	return 0;
-  }
-  return 1;
+	if (verif_first(file) == 0){
+		return 0;
+	}
+	if (verif_last(file) == 0){
+		return 0;
+       	}
+	if (verif_type(file) == 0) {
+		return 0;
+      	}	
+	if (verif_overlap_buildings() == 0){
+		return 0;
+	}
+	if (verif_posantenna() == 0) {
+		return 0;
+	}
+	return 1;
 }
 
 void no_buildings() {
 	if (scene.num_antennas == 0) {
-                        fprintf(stdout, "An empty scene\n");
-                }
-                else if (scene.num_antennas == 1) {
-                        fprintf(stdout, "A scene with 1 antenna\n");
-                }
-                else {
-                        fprintf(stdout, "A scene with %d antennas\n", scene.num_antennas);
-                }
+       		fprintf(stdout, "An empty scene\n");
+	}
+	else if (scene.num_antennas == 1) {
+		fprintf(stdout, "A scene with 1 antenna\n");
+	}
+	else {
+		fprintf(stdout, "A scene with %d antennas\n", scene.num_antennas);
+	}
 }
 
 void one_building() {
 	if (scene.num_antennas == 0) {
-                        fprintf(stdout, "A scene with 1 building\n");
-                }
-                else if (scene.num_antennas == 1) {
-                        fprintf(stdout, "A scene with 1 building and 1 antenna\n");
-                }
-                else {
-                        fprintf(stdout, "A scene with 1 building and %d antennas\n", scene.num_antennas);
-                }
+     		fprintf(stdout, "A scene with 1 building\n");
+	}
+	else if (scene.num_antennas == 1) {
+		fprintf(stdout, "A scene with 1 building and 1 antenna\n");
+	}
+	else {
+		fprintf(stdout, "A scene with 1 building and %d antennas\n", scene.num_antennas);
+	}
 }
 
 void many_buildings() {
 	if (scene.num_antennas == 0) {
-                        fprintf(stdout, "A scene with %d buildings\n", scene.num_buildings);
-                }
-                else if (scene.num_antennas == 1) {
-                        fprintf(stdout, "A scene with %d buildings and 1 antenna", scene.num_buildings);
-                }
-                else {
-                        fprintf(stdout, "A scene with %d buildings and %d antennas\n",
+		fprintf(stdout, "A scene with %d buildings\n", scene.num_buildings);
+	}
+        else if (scene.num_antennas == 1) {
+  		fprintf(stdout, "A scene with %d buildings and 1 antenna", scene.num_buildings);
+        }
+        else {
+		fprintf(stdout, "A scene with %d buildings and %d antennas\n",
                                         scene.num_buildings, scene.num_antennas);
-                }
+	}
 }
 
 void summarize() {
@@ -568,42 +568,36 @@ void bounding_box() {
 }
 
 int exec_subcommand(const char* arg) {
-  if (strcmp(arg, "help") == 0) {
-        printf("%s", HELP);
-        return 1;
-  }
-  else if(strcmp(arg, "bounding-box") == 0) {
-	bounding_box();
-	return 0;
-  }
-  else if(strcmp(arg, "describe") == 0) {
-  	summarize();
-	describe();
-	return 0;
-  }
-  else if(strcmp(arg, "summarize") == 0) {
-  	summarize();
-	return 0;
-  }
+	if (strcmp(arg, "help") == 0) {
+		printf("%s", HELP);
+      	}
+	else if(strcmp(arg, "bounding-box") == 0) {
+		bounding_box();
+       	}
+	else if(strcmp(arg, "describe") == 0) {
+		summarize();
+		describe();
+       	}
+	else if(strcmp(arg, "summarize") == 0) {
+		summarize();
+	}
 }
 
 int main(int argc, char* argv[]) {
-  if (argc < 2) {
-	  fprintf(stderr, "error: subcommand is mandatory\n");
-	  return 1;
-  }
-  if (!check_arg_valide(argv[1])){
-	  fprintf(stderr, "error: subcommand '%s' is not recognized\n", argv[1]);
-  	  return 1;
-  }
-  if (strcmp(argv[1], "help") != 0) {
-  	if (!verification_in(stdin)){
-  		return 1;
+	if (argc < 2) {
+		fprintf(stderr, "error: subcommand is mandatory\n");
+	  	return 1;
   	}
-  }
-  
-  if(!exec_subcommand(argv[1])) {
+	if (!check_arg_valide(argv[1])){
+       		fprintf(stderr, "error: subcommand '%s' is not recognized\n", argv[1]);
+  	  	return 1;
+ 	}
+  	if (strcmp(argv[1], "help") != 0) {
+		if (!verification_in(stdin)){
+			return 1;
+		}
+  	}
+	exec_subcommand(argv[1]);
+
   	return 0;
-  }
-  return 0;
 }
