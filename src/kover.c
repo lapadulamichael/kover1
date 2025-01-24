@@ -508,11 +508,15 @@ int cote_sud() {
         return min;
 } 
 void bounding_box() {
+	if (scene.num_buildings == 0 && scene.num_antennas == 0) {
+		fprintf(stdout, "undefined (empty scene)\n");
+		return;
+	}
 	int gauche = cote_ouest();
 	int droite = cote_est();
 	int bas = cote_sud();
 	int haut = cote_nord();
-
+	
 	fprintf(stdout, "bounding box [%d, %d] x [%d, %d]\n", gauche, droite, bas, haut);
 }
 

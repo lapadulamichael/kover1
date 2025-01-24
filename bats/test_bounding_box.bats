@@ -10,7 +10,6 @@ setup() {
 # ------------
 
 @test "kover bounding-box runs correctly on an empty scene" {
-  skip
   run kover bounding-box < "$examples_dir"/empty.scene
   assert_success
   assert_output "undefined (empty scene)"
