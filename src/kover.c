@@ -183,7 +183,6 @@ int parse_line(const char *line, int line_number, struct ParsedLine *parsed_line
 	parsed_line->num_tokens++;
 	token = strtok(NULL, DELIMS);
   }
-
 }
 
 int verif_id(char* id, int line_number) {
@@ -253,11 +252,11 @@ int build_building(struct ParsedLine parsed_line, int line_number) {
                 return 0;
         }
         temp = atoi(parsed_line.tokens[3]);
-	
+	newBuilding.y = temp;
+
 	if(!verif_w_h_r(parsed_line.tokens[4], line_number)) {
                 return 0;
         }
-        newBuilding.y = temp;
         temp = atoi(parsed_line.tokens[4]);
         newBuilding.w = temp;
 	
@@ -341,6 +340,30 @@ int verif_type(FILE *file) {
   return 1;
 }
 
+int overlaps(struct Building b1, struct Building b2) {
+	int overlapX = (b1.x - b2.x) <= (b1.w + b2.w) && (b2.x - b1.x) <= (b1.w + b2.w);
+	int overlapY = (b1.y - b2.y) <= (b1.h + b2.h) && (b2.y - b1.y) <= (b1.w + b2.w);
+
+	return overlapX && overlapY;
+}
+
+int verif_overlap_buildings () {
+	for (int i = 0; i < scene.num_buildings; i++) {
+		for (int j = i + 1; j < scene.num_buildings; j++) {
+			if (strcmp(scene.buildings[i].id, scene.buildings[j].id) == 0) {
+				fprintf(stderr, "error: building identifier %s is non unique\n", scene.buildings[j].id);
+				return 0;
+			}
+			if (overlaps(scene.buildings[i], scene.buildings[j])) {
+				fprintf(stderr, "error: buildings %s and %s are overlapping\n", 
+						scene.buildings[i].id, scene.buildings[j].id);
+				return 0;
+			}
+		}
+	}
+	return 1;
+}
+
 int verification_in(FILE *file){
   if (verif_first(file) == 0){
 	return 0;
@@ -349,6 +372,9 @@ int verification_in(FILE *file){
   	return 0;
   }
   if (verif_type(file) == 0) {
+  	return 0;
+  }
+  if (verif_overlap_buildings() == 0){
   	return 0;
   }
   return 1;

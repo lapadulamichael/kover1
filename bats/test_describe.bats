@@ -112,14 +112,12 @@ setup() {
 # ---------------
 
 @test "kover describe reports an error when two buildings have same id" {
-  skip
   run kover describe < "$examples_dir"/2b_non_unique_id.invalid
   [ "$status" -eq 1 ]
   assert_output "error: building identifier b1 is non unique"
 }
 
 @test "kover describe reports an error when two buildings are overlapping" {
-  skip
   run kover describe < "$examples_dir"/2b_overlapping.invalid
   [ "$status" -eq 1 ]
   assert_output "error: buildings b1 and b2 are overlapping"
