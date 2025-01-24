@@ -301,6 +301,37 @@ int build_antenna(struct ParsedLine parsed_line, int line_number) {
 	return 1;
 }
 
+int verif_num_arg(struct ParsedLine parsed_line, char* type, int token_num, int line_number) {
+	if (parsed_line.num_tokens != token_num) {
+		fprintf(stderr, "error: %s line has wrong number of arguments (line #%d)\n", type, line_number);
+                        return 0;
+	}
+	if (type == "building") {
+                if (!build_building(parsed_line, line_number)) {
+                        return 0;
+                }	
+	}
+	else if (type == "antenna") {
+                if(!build_antenna(parsed_line, line_number)){
+                        return 0;
+                }
+	}
+	return 1;
+}
+
+int classify_type(char *type_token, char **type, int *token_num, int line_number) {
+	if (strcmp(type_token, "building") == 0) {
+                  *type = "building";
+                  *token_num = 6;
+       	}else if (strcmp(type_token, "antenna") == 0) {
+                  *type = "antenna";
+                  *token_num = 5;
+	}else {
+                fprintf(stderr, "error: unrecognized line (line #%d)\n", line_number);
+                return 0;
+          }
+	return 1;
+}
 
 int verif_type(FILE *file) {
   rewind(file);
@@ -309,31 +340,17 @@ int verif_type(FILE *file) {
 
   while(line_number < count) {
 	  char *line = get_line(file, line_number);
-
+	  char *type;
+	  int token_num;
 	  struct ParsedLine parsed_line;
 	  parse_line(line, line_number, &parsed_line);
-	  
-	  if (strcmp(parsed_line.tokens[0], "building") == 0) {
-	  	if (parsed_line.num_tokens != 6) {
-              		fprintf(stderr, "error: building line has wrong number of arguments (line #%d)\n", line_number);
-                	return 0;
-		}
-		if (!build_building(parsed_line, line_number)) {
-			return 0;
-		}
+
+	  if (!classify_type(parsed_line.tokens[0], &type, &token_num, line_number)) {
+        	return 0;	
 	  }
-	  else if (strcmp(parsed_line.tokens[0], "antenna") == 0) {
-                if (parsed_line.num_tokens != 5) {
-                        fprintf(stderr, "error: antenna line has wrong number of arguments (line #%d)\n", line_number);
-                        return 0;
-                }
-		if(!build_antenna(parsed_line, line_number)){
-			return 0;
-		}
-          }
-	  else {
-		fprintf(stderr, "error: unrecognized line (line #%d)\n", line_number);
-                return 0;
+
+	  if (!verif_num_arg(parsed_line, type, token_num, line_number)) {
+		  return 0;
 	  }
 	  line_number++;
   }
@@ -580,7 +597,6 @@ int main(int argc, char* argv[]) {
   	  return 1;
   }
   if (strcmp(argv[1], "help") != 0) {
-  	//verifications debut/fin
   	if (!verification_in(stdin)){
   		return 1;
   	}
