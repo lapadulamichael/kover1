@@ -340,10 +340,14 @@ int verif_type(FILE *file) {
   return 1;
 }
 
-int overlaps(struct Building b1, struct Building b2) {
-	int overlapX = (b1.x - b2.x) <= (b1.w + b2.w) && (b2.x - b1.x) <= (b1.w + b2.w);
-	int overlapY = (b1.y - b2.y) <= (b1.h + b2.h) && (b2.y - b1.y) <= (b1.w + b2.w);
+int abs(int value) {
+	return (value < 0) ? -value : value;
+}
 
+int overlaps(struct Building b1, struct Building b2) {
+	int overlapX = abs(b1.x - b2.x) < (b1.w + b2.w);
+	int overlapY = abs(b1.y - b2.y) < (b1.h + b2.h);
+	
 	return overlapX && overlapY;
 }
 
@@ -380,7 +384,7 @@ int verification_in(FILE *file){
   return 1;
 }
 
-int summarize() {
+void summarize() {
 	if (scene.num_buildings == 0) {
 		if (scene.num_antennas == 0) {
 			fprintf(stdout, "An empty scene\n");
@@ -417,6 +421,34 @@ int summarize() {
 	}
 }
 
+int sort_buildings(const void *a, const void *b) {
+	const struct Building *building_a = (const struct Building *)a;
+    	const struct Building *building_b = (const struct Building *)b;
+    	return strcmp(building_a->id, building_b->id);
+}
+
+int sort_antennas(const void *a, const void *b) {
+        const struct Antenna *antenna_a = (const struct Antenna *)a;
+        const struct Antenna *antenna_b = (const struct Antenna *)b;
+        return strcmp(antenna_a->id, antenna_b->id);
+}
+
+void describe() {
+	qsort(scene.buildings, scene.num_buildings, sizeof(struct Building), sort_buildings);
+	for (int i = 0; i < scene.num_buildings; i++) {
+		fprintf(stdout, "  building %s at %d %d with dimensions %d %d\n", 
+				scene.buildings[i].id, scene.buildings[i].x, 
+				scene.buildings[i].y, scene.buildings[i].w, scene.buildings[i].h);
+	}
+	qsort(scene.antennas, scene.num_antennas, sizeof(struct Antenna), sort_antennas);
+        for (int i = 0; i < scene.num_antennas; i++) {
+                fprintf(stdout, "  antenna %s at %d %d with range %d\n",
+                                scene.antennas[i].id, scene.antennas[i].x,
+                                scene.antennas[i].y, scene.antennas[i].r);
+        }
+
+}
+
 int exec_subcommand(const char* arg) {
   if (strcmp(arg, "help") == 0) {
         printf("%s", HELP);
@@ -426,7 +458,8 @@ int exec_subcommand(const char* arg) {
 	return 0;
   }
   else if(strcmp(arg, "describe") == 0) {
-  	//describe();
+  	summarize();
+	describe();
 	return 0;
   }
   else if(strcmp(arg, "summarize") == 0) {

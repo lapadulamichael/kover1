@@ -10,14 +10,12 @@ setup() {
 # ------------
 
 @test "kover describe runs correctly on an empty scene" {
-  skip
   run kover describe < "$examples_dir"/empty.scene
   assert_success
   assert_output "An empty scene"
 }
 
 @test "kover describe runs correctly on a scene with 1 building" {
-  skip
   run kover describe < "$examples_dir"/1b.scene
   assert_success
   assert_line --index 0 "A scene with 1 building"
@@ -25,7 +23,6 @@ setup() {
 }
 
 @test "kover describe runs correctly on a scene with 2 buildings" {
-  skip
   run kover describe < "$examples_dir"/2b.scene
   assert_success
   assert_line --index 0 "A scene with 2 buildings"
@@ -34,7 +31,6 @@ setup() {
 }
 
 @test "kover describe runs correctly on a scene with 2 buildings in reverse order" {
-  skip
   run kover describe < "$examples_dir"/2b_rev.scene
   assert_success
   assert_line --index 0 "A scene with 2 buildings"
@@ -43,7 +39,6 @@ setup() {
 }
 
 @test "kover describe runs correctly on a scene with 3 buildings in reverse order" {
-  skip
   run kover describe < "$examples_dir"/3b_rev.scene
   assert_success
   assert_line --index 0 "A scene with 3 buildings"
@@ -53,7 +48,6 @@ setup() {
 }
 
 @test "kover describe runs correctly on a scene with 1 antenna" {
-  skip
   run kover describe < "$examples_dir"/1a.scene
   assert_success
   assert_line --index 0 "A scene with 1 antenna"
@@ -61,7 +55,6 @@ setup() {
 }
 
 @test "kover describe runs correctly on a scene with 2 antennas" {
-  skip
   run kover describe < "$examples_dir"/2a.scene
   assert_success
   assert_line --index 0 "A scene with 2 antennas"
@@ -70,7 +63,6 @@ setup() {
 }
 
 @test "kover describe runs correctly on a scene with 2 antennas in reverse order" {
-  skip
   run kover describe < "$examples_dir"/2a_rev.scene
   assert_success
   assert_line --index 0 "A scene with 2 antennas"
@@ -79,7 +71,6 @@ setup() {
 }
 
 @test "kover describe runs correctly on a scene with 1 building and 1 antenna" {
-  skip
   run kover describe < "$examples_dir"/1b1a.scene
   assert_success
   assert_line --index 0 "A scene with 1 building and 1 antenna"
