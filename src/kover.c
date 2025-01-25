@@ -116,6 +116,11 @@ struct ParsedLine {
 
 struct Scene scene;
 
+/**
+ * Checks if the given subcommand is valid
+ *
+ * @param subcom  The given subcommand
+ */
 int check_arg_valide(const char* subcom){
 	if (strcmp(subcom, "bounding-box") != 0 &&
       		strcmp(subcom, "describe") != 0 &&
@@ -126,6 +131,12 @@ int check_arg_valide(const char* subcom){
 	return 1;
 }
 
+/**
+ * Returns the content of a specific line
+ *
+ * @param file	The stdin with all the lines
+ * @param ligne	The specific wanted line
+ */
 char* get_line(FILE* file, int ligne) {
 	static char line[MAX_LENGTH];
     	int current_line = 0;
@@ -140,6 +151,11 @@ char* get_line(FILE* file, int ligne) {
     	return NULL;
 }
 
+/**
+ * Returns the total amount of lines in the stdin
+ *
+ * @param file Contains the stdin
+ */
 int get_number_of_lines(FILE* file) {
 	static char line[MAX_LENGTH];
 	int current_line = 1;
@@ -151,6 +167,9 @@ int get_number_of_lines(FILE* file) {
 	return current_line;
 }
 
+/**
+ * Verifies the first line is valid
+ */
 int verif_first(){
   	char *line = get_line(stdin, 1);
   	if (line == NULL || strcmp(line, "begin scene") != 0){
@@ -160,6 +179,9 @@ int verif_first(){
   	return 1;
 }
 
+/**
+ * Verifies the last line is valid
+ */
 int verif_last(){
 	int count = get_number_of_lines(stdin);
 	//get the number of the last line
@@ -171,6 +193,14 @@ int verif_last(){
   	return 1;  
 }
 
+/**
+ * Parses a given line into tokens using a delimiter ," " in this case, to then assign 
+ * them to a ParsedLine struct.
+ *
+ * @param line		The given line to parse
+ * @param line_number	The number of the line in the stdin
+ * @param parsed_line	The ParsedLine struct to assign the tokens to
+ */
 int parse_line(const char *line, int line_number, struct ParsedLine *parsed_line) {
   	char temp_line[MAX_LENGTH];
 	//copy line to avoid modifying it
@@ -188,6 +218,12 @@ int parse_line(const char *line, int line_number, struct ParsedLine *parsed_line
   	}
 }
 
+/**
+ * Verify that the given id is valid. If it isn't, print an error message using the line number
+ *
+ * @param id		The given id to verify
+ * @param line_number	The number of the line that is being verified
+ */
 int verif_id(char* id, int line_number) {
 	char* temp = id;
 	//iterate through each char of the string
@@ -202,6 +238,11 @@ int verif_id(char* id, int line_number) {
 	return 1;
 }
 
+/**
+ * Verifies that the given argument is a positive int
+ *
+ * @param arg 	The argument
+ */
 int verif_posint(char* arg) {
 	//cast char to int
 	int temp = atoi(arg);
@@ -210,6 +251,12 @@ int verif_posint(char* arg) {
 	}
         return 1;
 }
+
+/**
+ * Verifies that the given argument is a valid int
+ *
+ * @param arg	The argument
+ */
 int verif_int(char* arg) {
 	//first digit cant be a 0 unless its a one digit int
 	if (arg[0] == '0' && arg[1] != '\0') {
@@ -226,25 +273,43 @@ int verif_int(char* arg) {
         }
 	return 1;
 }
-int verif_x_y(char* arg, int line_number) {
-	//check if valid int
-	if (!verif_int(arg)){
-		fprintf(stderr, "error: invalid integer \"%s\" (line #%d)\n", arg, line_number);
+
+/**
+ * Verifies that x or y is valid. Has to be a valid integer. If not, print error message with the line number.
+ *
+ * @param xy		x or y of an antenna or a building
+ * @param line_number	The number of the line
+ */
+int verif_x_y(char* xy, int line_number) {
+	if (!verif_int(xy)){
+		fprintf(stderr, "error: invalid integer \"%s\" (line #%d)\n", xy, line_number);
 		return 0;
 	}
 	return 1;
 }
-int verif_w_h_r(char* arg, int line_number) {
-	//check if valid int
-	if (verif_int(arg)) {
-		//check if its a positive int
-		if(verif_posint(arg)) {
+
+/**
+ * Verifies that w, h or r is valid. Has to be a positive integer. If not, print error message with the line number.
+ *
+ * @param whr		w, h or r of an antenna or building
+ * @param line_number	The number of the line
+ */
+int verif_w_h_r(char* whr, int line_number) {
+	if (verif_int(whr)) {
+		if(verif_posint(whr)) {
 			return 1;
 		}
 	}	
-	fprintf(stderr, "error: invalid positive integer \"%s\" (line #%d)\n", arg, line_number);
+	fprintf(stderr, "error: invalid positive integer \"%s\" (line #%d)\n", whr, line_number);
 	return 0;
 }
+
+/**
+ * Adds the tokens of a parsed line to a building struct.
+ *
+ * @param newBuilding	The new building that is being created
+ * @param parsed_line	The parsed line from where the tokens are taken to assign them to newBuilding
+ */
 void add_building_values(struct Building *newBuilding, struct ParsedLine parsed_line) {
         strncpy(newBuilding->id, parsed_line.tokens[1], MAX_LENGTH_ID -1);
         newBuilding->x = atoi(parsed_line.tokens[2]);
@@ -252,19 +317,28 @@ void add_building_values(struct Building *newBuilding, struct ParsedLine parsed_
         newBuilding->w = atoi(parsed_line.tokens[4]);
 	newBuilding->h = atoi(parsed_line.tokens[5]);
 }
-int build_building(struct ParsedLine parsed_line, int line_number) {
+
+/**
+ * Create a new building struct. Verify that the tokens that will be added to it are valid before 
+ * assigning them. Add the values and add the new building to the Scene array.
+ *
+ * @param parsed_line	The line struct from which the tokens will be taken from
+ */
+int build_building(struct ParsedLine parsed_line) {
 	struct Building newBuilding;
 	
 	//verify the id is valid
-	if(!verif_id(parsed_line.tokens[1], line_number)) {
+	if(!verif_id(parsed_line.tokens[1], parsed_line.line_number)) {
 		return 0;
 	}
 	//verify the x and y are valid
-	if(!verif_x_y(parsed_line.tokens[2], line_number) || !verif_x_y(parsed_line.tokens[3], line_number)) {
+	if(!verif_x_y(parsed_line.tokens[2], parsed_line.line_number) ||
+		       	!verif_x_y(parsed_line.tokens[3], parsed_line.line_number)) {
                 return 0;
         }
 	//verify the w and h are valid
-	if(!verif_w_h_r(parsed_line.tokens[4], line_number) || !verif_w_h_r(parsed_line.tokens[5], line_number)) {
+	if(!verif_w_h_r(parsed_line.tokens[4], parsed_line.line_number) || 
+			!verif_w_h_r(parsed_line.tokens[5], parsed_line.line_number)) {
                 return 0;
         }
         add_building_values(&newBuilding, parsed_line);
@@ -274,6 +348,12 @@ int build_building(struct ParsedLine parsed_line, int line_number) {
 	return 1;
 }
 
+/**
+ * Adds the tokens of a parsed line to an antenna struct.
+ *
+ * @param newAntenna  	The new antenna that is being created
+ * @param parsed_line   The parsed line from where the tokens are taken to assign them to newAntenna
+ */
 void add_antenna_values(struct Antenna *newAntenna, struct ParsedLine parsed_line) {
 	strncpy(newAntenna->id, parsed_line.tokens[1], MAX_LENGTH_ID -1);
 	newAntenna->x = atoi(parsed_line.tokens[2]);
@@ -281,20 +361,26 @@ void add_antenna_values(struct Antenna *newAntenna, struct ParsedLine parsed_lin
 	newAntenna->r = atoi(parsed_line.tokens[4]);
 }
 
-int build_antenna(struct ParsedLine parsed_line, int line_number) {
+/**
+ * Create a new antenna struct. Verify that the tokens that will be added to it are valid before 
+ * assigning them. Add the values and add the new building to the Scene array.
+ *
+ * @param parsed_line   The line struct from which the tokens will be taken from
+ */
+int build_antenna(struct ParsedLine parsed_line) {
 	struct Antenna newAntenna;
 
         //verify the id is valid
-	if(!verif_id(parsed_line.tokens[1], line_number)) {
+	if(!verif_id(parsed_line.tokens[1], parsed_line.line_number)) {
 		return 0;
 	}
         //verify the x and y are valid
-	if(!verif_x_y(parsed_line.tokens[2], line_number) ||
-			!verif_x_y(parsed_line.tokens[3], line_number)) {
+	if(!verif_x_y(parsed_line.tokens[2], parsed_line.line_number) ||
+			!verif_x_y(parsed_line.tokens[3], parsed_line.line_number)) {
                 return 0;
         }
 	//verify the r is valid
-	if(!verif_w_h_r(parsed_line.tokens[4], line_number)) {
+	if(!verif_w_h_r(parsed_line.tokens[4], parsed_line.line_number)) {
                 return 0;
         }
 	add_antenna_values(&newAntenna, parsed_line);
@@ -304,24 +390,42 @@ int build_antenna(struct ParsedLine parsed_line, int line_number) {
 	return 1;
 }
 
-int verif_num_arg(struct ParsedLine parsed_line, char* type, int token_num, int line_number) {
+/**
+ * Verify that a parsed line has the right amount of tokens. If not, print an error message with the 
+ * line number. If the number is correct then build the correct struct (antenna or building).
+ *
+ * @param parsed_line	The parsed line
+ * @param type		The type of the line, either a building or an antenna
+ * @param token_num 	The correct number of tokens needed
+ */
+int verif_num_arg(struct ParsedLine parsed_line, char* type, int token_num) {
 	if (parsed_line.num_tokens != token_num) {
-		fprintf(stderr, "error: %s line has wrong number of arguments (line #%d)\n", type, line_number);
+		fprintf(stderr, "error: %s line has wrong number of arguments (line #%d)\n",
+			       	type, parsed_line.line_number);
                         return 0;
 	}
 	if (type == "building") {
-                if (!build_building(parsed_line, line_number)) {
+                if (!build_building(parsed_line)) {
                         return 0;
                 }	
 	}
 	else if (type == "antenna") {
-                if(!build_antenna(parsed_line, line_number)){
+                if(!build_antenna(parsed_line)){
                         return 0;
                 }
 	}
 	return 1;
 }
 
+/**
+ * Assign the correct value to type and token_number depending on if it is an antenna or a building.
+ * If it is not either, print a message with the line number.
+ *
+ * @param type_token	The token that is at the position of the type in the parsed line
+ * @param type		The variable that needs to be modified to have the correct type
+ * @param token_number	The variable that needs to be modified to have to correct token_number
+ * @param line_number	The number of the line
+ */
 int classify_type(char *type_token, char **type, int *token_num, int line_number) {
 	if (strcmp(type_token, "building") == 0) {
                   *type = "building";
@@ -336,6 +440,11 @@ int classify_type(char *type_token, char **type, int *token_num, int line_number
 	return 1;
 }
 
+/**
+ * Parse all the lines in the stdin. Verify that the type and the number of tokens are valid.
+ *
+ * @param file	Contains the lines of the stdin
+ */
 int parse_all_lines(FILE *file) {
   	rewind(file);
   	int count = get_number_of_lines(file) - 1;
@@ -356,7 +465,7 @@ int parse_all_lines(FILE *file) {
 	  	}
 		
 		//verify number of arguments
-	  	if (!verif_num_arg(parsed_line, type, token_num, line_number)) {
+	  	if (!verif_num_arg(parsed_line, type, token_num)) {
 		  	return 0;
 	  	}
 	  	line_number++;
@@ -364,6 +473,11 @@ int parse_all_lines(FILE *file) {
   	return 1;
 }
 
+/**
+ * Returns the absolute value of a given value.
+ *
+ * @param value		The given value
+ */
 int abs(int value) {
 	//returns absolute value of argument
 	return (value < 0) ? -value : value;
@@ -501,6 +615,7 @@ int sort_buildings_antennas(const void *a, const void *b) {
        		const struct Antenna *antenna_b = (const struct Antenna *)b;
         	return strcmp(antenna_a->id, antenna_b->id);
 	}
+	return 1;
 }
 
 void describe() {
