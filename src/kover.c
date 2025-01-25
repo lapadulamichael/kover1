@@ -104,17 +104,11 @@ struct ParsedLine {
   int line_number;
 };
 
-// Main function
-// -------------
-
-/**
- * Main function
- *
- * @param argc  The number of arguments
- * @param argv  The arguments
- */
-
+//Global variables
 struct Scene scene;
+int sort_type;
+
+//Functions
 
 /**
  * Checks if the given subcommand is valid
@@ -483,6 +477,12 @@ int abs(int value) {
 	return (value < 0) ? -value : value;
 }
 
+/**
+ * Checks if two buildings overlap horizontally and vertically.
+ *
+ * @param b1	A building
+ * @param b2	Another building
+ */
 int overlaps(struct Building b1, struct Building b2) {
 	//check if overlaps horizontally
 	int overlapX = abs(b1.x - b2.x) < (b1.w + b2.w);
@@ -493,6 +493,10 @@ int overlaps(struct Building b1, struct Building b2) {
 	return overlapX && overlapY;
 }
 
+/**
+ * Iterates through all the buildings and compares each possible pair 
+ * to check if they are unique or if they are overlapping.
+ */
 int verif_overlap_buildings() {
 	//check every pair of building
 	for (int i = 0; i < scene.num_buildings; i++) {
@@ -513,6 +517,9 @@ int verif_overlap_buildings() {
 	return 1;
 }
 
+/**
+ * Iterates through each pair of antennas to check if two of them have to same position.
+ */
 int verif_posantenna() {
 	//check every pair of antennas to see if they have the same position
         for (int i = 0; i < scene.num_antennas; i++) {
@@ -528,6 +535,11 @@ int verif_posantenna() {
 	return 1;
 }
 
+/**
+ * Runs all the functions to verify that the stdin is respects all the required criterias.
+ *
+ * @param file	The stdin
+ */
 int verification_in(FILE *file){
 	//first line
 	if (verif_first(file) == 0){
@@ -552,6 +564,9 @@ int verification_in(FILE *file){
 	return 1;
 }
 
+/**
+ * Prints one of the 3 possible outcomes of no building.
+ */
 void no_buildings() {
 	if (scene.num_antennas == 0) {
        		fprintf(stdout, "An empty scene\n");
@@ -564,6 +579,9 @@ void no_buildings() {
 	}
 }
 
+/**
+ * Prints one of the 3 possible outcomes of one building.
+ */
 void one_building() {
 	if (scene.num_antennas == 0) {
      		fprintf(stdout, "A scene with 1 building\n");
@@ -576,6 +594,9 @@ void one_building() {
 	}
 }
 
+/**
+ * Prints one of the 3 possible outcomes of more than one building.
+ */
 void many_buildings() {
 	if (scene.num_antennas == 0) {
 		fprintf(stdout, "A scene with %d buildings\n", scene.num_buildings);
@@ -589,6 +610,10 @@ void many_buildings() {
 	}
 }
 
+/**
+ * Finds the correct one of the 9 possible stdouts of summarize() and prints it. 
+ * Prints a summarized version of the scene.
+ */
 void summarize() {
 	//handle the 9 possible casses 
 	if (scene.num_buildings == 0) {
@@ -602,8 +627,12 @@ void summarize() {
 	}
 }
 
-int sort_type;
-
+/**
+ * Compares antennas and buildings and sorts them by their id
+ *
+ * @param a	First element
+ * @param b	Second element
+ */
 int sort_buildings_antennas(const void *a, const void *b) {
 	if (sort_type == 0) {
 		const struct Building *building_a = (const struct Building *)a;
@@ -618,6 +647,9 @@ int sort_buildings_antennas(const void *a, const void *b) {
 	return 1;
 }
 
+/**
+ * Prints the elements of the scene sorted by their ids starting with the buildings and then the antennas.
+ */
 void describe() {
 	sort_type = 0;
 	qsort(scene.buildings, scene.num_buildings, sizeof(struct Building), sort_buildings_antennas);
@@ -634,6 +666,10 @@ void describe() {
                                 scene.antennas[i].y, scene.antennas[i].r);
         }
 }
+
+/**
+ * Finds and returns the x coordinate that is the furthest to the left reached by any element of the scene. 
+ */
 int cote_ouest() {
 	int min = scene.buildings[0].x - scene.buildings[0].w;
 	for (int i = 1; i < scene.num_buildings; i++) {
@@ -648,6 +684,10 @@ int cote_ouest() {
         }
 	return min;
 }
+
+/**
+ * Finds and returns the x coordinate that is the furthest to the right reached by any element of the scene.
+ */
 int cote_est() {
         int min = scene.buildings[0].x + scene.buildings[0].w;
         for (int i = 1; i < scene.num_buildings; i++) {
@@ -662,6 +702,10 @@ int cote_est() {
         }
         return min;
 } 
+
+/**
+ * Finds and returns the y coordinate that is the furthest to the top reached by any element of the scene.
+ */
 int cote_nord() {
         int min = scene.buildings[0].y + scene.buildings[0].h;
         for (int i = 1; i < scene.num_buildings; i++) {
@@ -676,6 +720,10 @@ int cote_nord() {
         }
         return min;
 } 
+
+/**
+ * Finds and returns the y coordinate that is the furthest to the bottom reached by any element of the scene.
+ */
 int cote_sud() {
         int min = scene.buildings[0].y - scene.buildings[0].h;
         for (int i = 1; i < scene.num_buildings; i++) {
@@ -690,6 +738,10 @@ int cote_sud() {
         }
         return min;
 } 
+
+/**
+ * Prints the coordinates of the smallest possible rectangle that covers all the elements of the scene.
+ */
 void bounding_box() {
 	if (scene.num_buildings == 0 && scene.num_antennas == 0) {
 		fprintf(stdout, "undefined (empty scene)\n");
@@ -703,22 +755,35 @@ void bounding_box() {
 	fprintf(stdout, "bounding box [%d, %d] x [%d, %d]\n", gauche, droite, bas, haut);
 }
 
-int exec_subcommand(const char* arg) {
-	if (strcmp(arg, "help") == 0) {
+/**
+ * Executes the correct subcommand.
+ *
+ * @param subcom	The subcommand 
+ */
+int exec_subcommand(const char* subcom) {
+	if (strcmp(subcom, "help") == 0) {
 		printf("%s", HELP);
       	}
-	else if(strcmp(arg, "bounding-box") == 0) {
+	else if(strcmp(subcom, "bounding-box") == 0) {
 		bounding_box();
        	}
-	else if(strcmp(arg, "describe") == 0) {
+	else if(strcmp(subcom, "describe") == 0) {
 		summarize();
 		describe();
        	}
-	else if(strcmp(arg, "summarize") == 0) {
+	else if(strcmp(subcom, "summarize") == 0) {
 		summarize();
 	}
 }
 
+//Main
+
+/**
+ * Main function
+ *
+ * @param argc  The number of arguments
+ * @param argv  The arguments
+ */
 int main(int argc, char* argv[]) {
 	//verify if there is a subcommand
 	if (argc < 2) {
