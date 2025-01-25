@@ -81,10 +81,10 @@ Voici les références auquelles j'ai pu avoir recours:
 
 -*Les notes de cours*
 
--*[Master Pointers in C: 10x Your C Coding, Youtube](youtube.com/watch?v=lrGjyfBC-u0)*
+-*[Master Pointers in C: 10x Your C Coding, Youtube](https://www.youtube.com/watch?v=lrGjyfBC-u0)*
 
 -*Il a pu aussi m'arriver de poser des questions sur le fonctionnement de C a 
-[ChatGPT](chatgpt.com) pour obtenir des explications, du contexte ou de l'aide sur certaines 
+[ChatGPT](https://chatgpt.com) pour obtenir des explications, du contexte ou de l'aide sur certaines 
 de mes incomprehensions.*
 
 ## État du projet
