@@ -30,33 +30,64 @@ lisibilité avec un éditeur de texte.
 
 ## Description
 
-Décrivez ici le projet. Commencez d'abord par une description générale, puis
-donnez ensuite des détails. Indiquez le contexte dans lequel ce travail est
-accompli (cours, sigle, enseignant, université).
+Cette application nommée kover permet de créer une scene qui comprend des 
+buildings et des antennes dans une zone donnée. Elle utilise l'entrée 
+standard pour prendre les informations nécéssaires a la creation de cette 
+scene et ensuite affiche sur la sortie standart différentes informations 
+sur celle-ci. Le programme comprend des subcommandes. `help` permet d'afficher 
+le manuel d'utilisation. `bounding-box` permet d'afficher les dimensions du 
+plus petit rectangle qui contient tous les elements de la scene. `summarize` 
+permet d'afficher un résumé des éléments qui composent la scene. `describe` 
+affiche le résumé mais aussi les détailles de ces éléments.
 
-Aussi, insérer un lien vers le [sujet du travail](sujet.md).
+Cette application est développée dans le cadre du cours INF3135 
+(Construction et maintenance de logiciels) donné par le professeur 
+Alexandre Blondin Massé a l'UQAM.
 
-## Auteur ou autrice
+Pour plus d'information, voir le [sujet du travail](sujet.md).
 
-Indiquez ici votre prénom et nom, puis votre code permanent entre parenthèses,
-sans mettre en gras ou en italique.
+## Auteur
 
-Par exemple,
-
-Alexandre Blondin Massé (BLOA12345678)
+Michael Lapadula (LAPM67010405)
 
 ## Fonctionnement
 
-Expliquez d'abord en mots comment faire fonctionner le projet (imaginez que la
-personne qui l'utilisera ne connaît pas C, ne connaît pas le projet et souhaite
-seulement saisir une série de commandes pour l'exécuter). En particulier,
-indiquez les commandes qui doivent être entrées pour la compilation et
-l'exécution.
+Le projet ce lance avec le fichier `kover.c`. Il faut d'abord le compiler. 
+Cela peut etre fait semi-automatiquement en utilisant `Makefile`. Voici un 
+exemple d'utilisation:
+```sh
+$ make build
+```
+Ensuite, si vous souhaitez saisir une serie de commandes specifique pour 
+executer le programme, alors il faut il faut le faire en utilisant 
+l'executable `kover` dans le `bin`. Il faut d'abord savoir que le programme 
+s'execute avec 2 arguments. Le premier est l'executable (`kover`) et le 
+deuxieme est une subcommande (`help`, `bounding-box`, `describe` ou 
+`summarize`). Voici un exemple si l'utilisateur souhaite lancer le programme 
+avec la subcommande `help`.
+```sh
+$ bin/kover help
+```
+
+Pour que le programme s'execute correctement avec les subcommandes 
+`bounding-box`, `describe` et/ou `summarize`, il aura besoin d'une entree 
+standard. L'utilisateur peut techniquement rentrer manuellement sa propre 
+entree standard mais nous recommendons fortement d'utiliser `<` pour rediriger 
+le contenu d'un fichier vers l'entree standard. Voici un exemple d'utilisation:
+```sh
+$ bin/kover describe < examples/3b2a.scene
+```
 
 ## Tests
 
-Expliquez ici comment lancer la suite de tests automatiques avec la commande
-`make test`, ainsi que le résultat que vous obtenez.
+Pour lancer la suite de tests automatique, simplement utiliser la commande 
+'make test' dans le répertoire principal du projet (celui avec le fichier 
+`Makefile`) de cette facon:
+```sh
+$ make test
+```
+
+Les 78 tests automatiques se lancent et s'exécutent tous avec succes.
 
 ## Dépendances
 
@@ -76,14 +107,14 @@ une discussion sur un forum, mentionnez-le.
 Indiquez toutes les tâches qui ont été complétés en insérant un `X` entre les
 crochets. Si une tâche n'a pas été complétée, expliquez pourquoi.
 
-* [ ] Le nom du dépôt GitLab est exactement `inf3135-251-tp1`
-* [ ] L'URL du dépôt GitLab est exactement (remplacer `utilisateur` par votre
+* [X] Le nom du dépôt GitLab est exactement `inf3135-251-tp1`
+* [X] L'URL du dépôt GitLab est exactement (remplacer `utilisateur` par votre
   nom identifiant GitLab)
   `https://gitlab.info.uqam.ca/utilisateur/inf3135-ete2020-tp1`
-* [ ] Les utilisateurs `blondin_al` et `guite-vinet.julien` on accès au projet
+* [X] Les utilisateurs `blondin_al` et `guite-vinet.julien` on accès au projet
   en mode *Maintainer*
-* [ ] Le dépôt GitLab est un *fork* du gabarit fourni
-* [ ] Le dépôt GitLab est privé
-* [ ] Le dépôt contient au moins un fichier `.gitignore`
+* [X] Le dépôt GitLab est un *fork* du gabarit fourni
+* [X] Le dépôt GitLab est privé
+* [X] Le dépôt contient au moins un fichier `.gitignore`
 * [ ] Les sections incomplètes de ce fichier (`README.md`) ont été complétées
-* [ ] Toutes les fonctions du fichier `kover.c` sont documentées (*docstring*)
+* [X] Toutes les fonctions du fichier `kover.c` sont documentées (*docstring*)
