@@ -1,33 +1,5 @@
 # Travail pratique 1: Mise en place de l'application `kover`
 
-## Format Markdown (supprimer cette section avant la remise)
-
-N'oubliez pas de bien exploiter le format Markdown.
-
-Sauter une ligne pour changer de paragraphe.
-
-Mettre les noms de fichier et bout de code courts entre apostrophes inversés.
-Par exemple, si vous parlez du fichier `Makefile`.
-
-Mettre les longs bouts de code dans des blocs de code (triples apostrophes
-inversés). Par exemple, vous pouvez donner un exemple de commande comme suit:
-
-```sh
-$ make
-$ ls -a
-```
-
-Utiliser des listes à puces ou des énumérations le plus possible (plus agréable
-à lire). Par exemple, pour décrire le contenu du projet:
-
-* `README.md`: ce fichier
-* `Makefile`: permet d'automatiser la compilation
-* etc.
-
-Bien aérer le contenu du fichier source (`README.md`). Éviter les longues
-lignes dans le fichier Markdown (par exemple, limiter à 80) pour une meilleure
-lisibilité avec un éditeur de texte.
-
 ## Description
 
 Cette application nommée kover permet de créer une scene qui comprend des 
@@ -52,9 +24,10 @@ Michael Lapadula (LAPM67010405)
 
 ## Fonctionnement
 
-Le projet ce lance avec le fichier `kover.c`. Il faut d'abord le compiler. 
-Cela peut etre fait semi-automatiquement en utilisant `Makefile`. Voici un 
-exemple d'utilisation:
+
+D'abord, il faut compiler le fichier `kover.c`, celui-ci contient le code 
+du projet. Cela peut etre fait semi-automatiquement en utilisant `Makefile`. 
+Voici un exemple d'utilisation:
 ```sh
 $ make build
 ```
@@ -91,16 +64,28 @@ Les 78 tests automatiques se lancent et s'exécutent tous avec succes.
 
 ## Dépendances
 
-Indiquez les dépendances du projet, avec lien officiel. Il faudrait au moins
-mentionner GCC et [Bats](https://github.com/bats-core/bats-core). Utiliser une
-liste à puces pour donner la liste des dépendances.
+Voici la liste des dépendances du projet:
+
+-**GCC (GNU Compiler Collection), [lien vers le site.](https://gcc.gnu.org/)**  
+Utilisé pour compiler le code C.
+
+-**Bats, [lien vers le site.](https://github.com/bats-core/bats-core)**  
+Utilisé pour exécuter les tests de facon automatique.
+
+-**Make (GNU Make), [lien vers le site.](https://www.gnu.org/software/make/)**  
+Utilisé pour automatisé les taches de build et de tests via Makefile.
 
 ## Références
 
-Indiquez ici les références que vous avez utilisées pour compléter le projet,
-avec l'hyperlien vers la référence. Pas besoin de mentionner les diapositives
-du cours, mais si vous avez eu recours à un site d'aide, un fragment de code ou
-une discussion sur un forum, mentionnez-le.
+Voici les références auquelles j'ai pu avoir recours:
+
+-*Les notes de cours*
+
+-*[Master Pointers in C: 10x Your C Coding, Youtube](youtube.com/watch?v=lrGjyfBC-u0)*
+
+-*Il a pu aussi m'arriver de poser des questions sur le fonctionnement de C a 
+[ChatGPT](chatgpt.com) pour obtenir des explications, du contexte ou de l'aide sur certaines 
+de mes incomprehensions.*
 
 ## État du projet
 
@@ -116,5 +101,5 @@ crochets. Si une tâche n'a pas été complétée, expliquez pourquoi.
 * [X] Le dépôt GitLab est un *fork* du gabarit fourni
 * [X] Le dépôt GitLab est privé
 * [X] Le dépôt contient au moins un fichier `.gitignore`
-* [ ] Les sections incomplètes de ce fichier (`README.md`) ont été complétées
+* [X] Les sections incomplètes de ce fichier (`README.md`) ont été complétées
 * [X] Toutes les fonctions du fichier `kover.c` sont documentées (*docstring*)
