@@ -162,6 +162,7 @@ int verif_first(){
 
 int verif_last(){
 	int count = get_number_of_lines(stdin);
+	//get the number of the last line
   	char *line = get_line(stdin, count);
   	if (line == NULL || strcmp(line, "end scene") != 0){
           	fprintf(stderr, "error: last line must be exactly 'end scene'\n");
@@ -172,6 +173,7 @@ int verif_last(){
 
 int parse_line(const char *line, int line_number, struct ParsedLine *parsed_line) {
   	char temp_line[MAX_LENGTH];
+	//copy line to avoid modifying it
   	strcpy(temp_line, line);
 
   	parsed_line->num_tokens = 0;
@@ -181,13 +183,16 @@ int parse_line(const char *line, int line_number, struct ParsedLine *parsed_line
   	while (token != NULL) {
 		strncpy(parsed_line->tokens[parsed_line->num_tokens], token, MAX_TOKEN_LENGTH - 1);
 		parsed_line->num_tokens++;
+		//seperate the string into tokens using the delimiter
 		token = strtok(NULL, DELIMS);
   	}
 }
 
 int verif_id(char* id, int line_number) {
 	char* temp = id;
+	//iterate through each char of the string
 	while (*id) {
+		//id has to be letters and numbers
 		if (!isalpha(*id) && !isdigit(*id)) {
 			fprintf(stderr, "error: invalid identifier \"%s\" (line #%d)\n", temp, line_number);
 			return 0;
@@ -198,6 +203,7 @@ int verif_id(char* id, int line_number) {
 }
 
 int verif_posint(char* arg) {
+	//cast char to int
 	int temp = atoi(arg);
 	if (temp < 0) {
 		return 0;
@@ -205,11 +211,14 @@ int verif_posint(char* arg) {
         return 1;
 }
 int verif_int(char* arg) {
+	//first digit cant be a 0 unless its a one digit int
 	if (arg[0] == '0' && arg[1] != '\0') {
 		return 0;
 	}
 	char* temp = arg;
+	//iterate through each char of the string
         while (*arg) {
+		//the char has to be a digit or a '-'
                 if (!isdigit(*arg) && *arg != '-') {
                         return 0;
                 }
@@ -218,6 +227,7 @@ int verif_int(char* arg) {
 	return 1;
 }
 int verif_x_y(char* arg, int line_number) {
+	//check if valid int
 	if (!verif_int(arg)){
 		fprintf(stderr, "error: invalid integer \"%s\" (line #%d)\n", arg, line_number);
 		return 0;
@@ -225,7 +235,9 @@ int verif_x_y(char* arg, int line_number) {
 	return 1;
 }
 int verif_w_h_r(char* arg, int line_number) {
+	//check if valid int
 	if (verif_int(arg)) {
+		//check if its a positive int
 		if(verif_posint(arg)) {
 			return 1;
 		}
@@ -324,7 +336,7 @@ int classify_type(char *type_token, char **type, int *token_num, int line_number
 	return 1;
 }
 
-int verif_type(FILE *file) {
+int parse_all_lines(FILE *file) {
   	rewind(file);
   	int count = get_number_of_lines(file) - 1;
 	//start at line 2 to avoid begin scene
@@ -353,23 +365,30 @@ int verif_type(FILE *file) {
 }
 
 int abs(int value) {
+	//returns absolute value of argument
 	return (value < 0) ? -value : value;
 }
 
 int overlaps(struct Building b1, struct Building b2) {
+	//check if overlaps horizontally
 	int overlapX = abs(b1.x - b2.x) < (b1.w + b2.w);
+	//check if overlaps vertically
 	int overlapY = abs(b1.y - b2.y) < (b1.h + b2.h);
 	
+	//if both and then overlaps
 	return overlapX && overlapY;
 }
 
 int verif_overlap_buildings() {
+	//check every pair of building
 	for (int i = 0; i < scene.num_buildings; i++) {
 		for (int j = i + 1; j < scene.num_buildings; j++) {
+			//check if pair has the same identifier
 			if (strcmp(scene.buildings[i].id, scene.buildings[j].id) == 0) {
 				fprintf(stderr, "error: building identifier %s is non unique\n", scene.buildings[j].id);
 				return 0;
 			}
+			//check if pair overlaps
 			if (overlaps(scene.buildings[i], scene.buildings[j])) {
 				fprintf(stderr, "error: buildings %s and %s are overlapping\n", 
 						scene.buildings[i].id, scene.buildings[j].id);
@@ -381,6 +400,7 @@ int verif_overlap_buildings() {
 }
 
 int verif_posantenna() {
+	//check every pair of antennas to see if they have the same position
         for (int i = 0; i < scene.num_antennas; i++) {
                 for (int j = i + 1; j < scene.num_antennas; j++) {
                         if ((scene.antennas[i].x == scene.antennas[j].x)
@@ -403,12 +423,15 @@ int verification_in(FILE *file){
 	if (verif_last(file) == 0){
 		return 0;
        	}
-	if (verif_type(file) == 0) {
+	//parse all the stdin lines
+	if (parse_all_lines(file) == 0) {
 		return 0;
-      	}	
+      	}
+	//check the overlapping buildings	
 	if (verif_overlap_buildings() == 0){
 		return 0;
 	}
+	//check if some antennas have the same position
 	if (verif_posantenna() == 0) {
 		return 0;
 	}
@@ -453,6 +476,7 @@ void many_buildings() {
 }
 
 void summarize() {
+	//handle the 9 possible casses 
 	if (scene.num_buildings == 0) {
 		no_buildings();
 	}
