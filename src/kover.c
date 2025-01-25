@@ -116,11 +116,11 @@ struct ParsedLine {
 
 struct Scene scene;
 
-int check_arg_valide(const char* arg){
-	if (strcmp(arg, "bounding-box") != 0 &&
-      		strcmp(arg, "describe") != 0 &&
-      		strcmp(arg, "help") != 0 &&
-	      	strcmp(arg, "summarize") != 0) {
+int check_arg_valide(const char* subcom){
+	if (strcmp(subcom, "bounding-box") != 0 &&
+      		strcmp(subcom, "describe") != 0 &&
+      		strcmp(subcom, "help") != 0 &&
+	      	strcmp(subcom, "summarize") != 0) {
 		return 0;
 	}    
 	return 1;
@@ -233,70 +233,61 @@ int verif_w_h_r(char* arg, int line_number) {
 	fprintf(stderr, "error: invalid positive integer \"%s\" (line #%d)\n", arg, line_number);
 	return 0;
 }
+void add_building_values(struct Building *newBuilding, struct ParsedLine parsed_line) {
+        strncpy(newBuilding->id, parsed_line.tokens[1], MAX_LENGTH_ID -1);
+        newBuilding->x = atoi(parsed_line.tokens[2]);
+        newBuilding->y = atoi(parsed_line.tokens[3]);
+        newBuilding->w = atoi(parsed_line.tokens[4]);
+	newBuilding->h = atoi(parsed_line.tokens[5]);
+}
 int build_building(struct ParsedLine parsed_line, int line_number) {
 	struct Building newBuilding;
+	
+	//verify the id is valid
+	if(!verif_id(parsed_line.tokens[1], line_number)) {
+		return 0;
+	}
+	//verify the x and y are valid
+	if(!verif_x_y(parsed_line.tokens[2], line_number) || !verif_x_y(parsed_line.tokens[3], line_number)) {
+                return 0;
+        }
+	//verify the w and h are valid
+	if(!verif_w_h_r(parsed_line.tokens[4], line_number) || !verif_w_h_r(parsed_line.tokens[5], line_number)) {
+                return 0;
+        }
+        add_building_values(&newBuilding, parsed_line);
+
 	scene.num_buildings++;
-
-	strncpy(newBuilding.id, parsed_line.tokens[1], MAX_LENGTH_ID -1);
-	if(!verif_id(newBuilding.id, line_number)) {
-		return 0;
-	}
-
-	if(!verif_x_y(parsed_line.tokens[2], line_number)) {
-		return 0;
-	}
-        int temp = atoi(parsed_line.tokens[2]);
-        newBuilding.x = temp;
-	
-	if(!verif_x_y(parsed_line.tokens[3], line_number)) {
-                return 0;
-        }
-        temp = atoi(parsed_line.tokens[3]);
-	newBuilding.y = temp;
-
-	if(!verif_w_h_r(parsed_line.tokens[4], line_number)) {
-                return 0;
-        }
-        temp = atoi(parsed_line.tokens[4]);
-        newBuilding.w = temp;
-	
-	if(!verif_w_h_r(parsed_line.tokens[5], line_number)) {
-                return 0;
-        }
-        temp = atoi(parsed_line.tokens[5]);
-        newBuilding.h = temp;
-        
 	scene.buildings[scene.num_buildings - 1] = newBuilding;
 	return 1;
 }
 
+void add_antenna_values(struct Antenna *newAntenna, struct ParsedLine parsed_line) {
+	strncpy(newAntenna->id, parsed_line.tokens[1], MAX_LENGTH_ID -1);
+	newAntenna->x = atoi(parsed_line.tokens[2]);
+	newAntenna->y = atoi(parsed_line.tokens[3]);
+	newAntenna->r = atoi(parsed_line.tokens[4]);
+}
+
 int build_antenna(struct ParsedLine parsed_line, int line_number) {
 	struct Antenna newAntenna;
-	scene.num_antennas++;
-        
-	strncpy(newAntenna.id, parsed_line.tokens[1], MAX_LENGTH_ID -1);
-	if(!verif_id(newAntenna.id, line_number)) {
+
+        //verify the id is valid
+	if(!verif_id(parsed_line.tokens[1], line_number)) {
 		return 0;
 	}
-        
-	if(!verif_x_y(parsed_line.tokens[2], line_number)) {
+        //verify the x and y are valid
+	if(!verif_x_y(parsed_line.tokens[2], line_number) ||
+			!verif_x_y(parsed_line.tokens[3], line_number)) {
                 return 0;
         }
-        int temp = atoi(parsed_line.tokens[2]);
-        newAntenna.x = temp;
-	
-	if(!verif_x_y(parsed_line.tokens[3], line_number)) {
-                return 0;
-        }
-        temp = atoi(parsed_line.tokens[3]);
-        newAntenna.y = temp;
-	
+	//verify the r is valid
 	if(!verif_w_h_r(parsed_line.tokens[4], line_number)) {
                 return 0;
         }
-        temp = atoi(parsed_line.tokens[4]);
-        newAntenna.r = temp;
-	
+	add_antenna_values(&newAntenna, parsed_line);
+
+	scene.num_antennas++;
 	scene.antennas[scene.num_antennas -1] = newAntenna;
 	return 1;
 }
@@ -336,19 +327,23 @@ int classify_type(char *type_token, char **type, int *token_num, int line_number
 int verif_type(FILE *file) {
   	rewind(file);
   	int count = get_number_of_lines(file) - 1;
+	//start at line 2 to avoid begin scene
   	int line_number = 2;
-
+	
+	//iterate through de file
   	while(line_number < count) {
 	  	char *line = get_line(file, line_number);
 	  	char *type;
 	  	int token_num;
 	  	struct ParsedLine parsed_line;
 	  	parse_line(line, line_number, &parsed_line);
-
+		
+		//verify type (building or antenna)
 	  	if (!classify_type(parsed_line.tokens[0], &type, &token_num, line_number)) {
 		  	return 0;	
 	  	}
-
+		
+		//verify number of arguments
 	  	if (!verif_num_arg(parsed_line, type, token_num, line_number)) {
 		  	return 0;
 	  	}
@@ -400,9 +395,11 @@ int verif_posantenna() {
 }
 
 int verification_in(FILE *file){
+	//first line
 	if (verif_first(file) == 0){
 		return 0;
 	}
+	//last line
 	if (verif_last(file) == 0){
 		return 0;
        	}
@@ -584,15 +581,19 @@ int exec_subcommand(const char* arg) {
 }
 
 int main(int argc, char* argv[]) {
+	//verify if there is a subcommand
 	if (argc < 2) {
 		fprintf(stderr, "error: subcommand is mandatory\n");
 	  	return 1;
   	}
+	//verify that the subcommand is valid
 	if (!check_arg_valide(argv[1])){
        		fprintf(stderr, "error: subcommand '%s' is not recognized\n", argv[1]);
   	  	return 1;
  	}
+	//skip this part if the subcommand is help 
   	if (strcmp(argv[1], "help") != 0) {
+		//verify that everything in the stdin is correctly formated
 		if (!verification_in(stdin)){
 			return 1;
 		}
