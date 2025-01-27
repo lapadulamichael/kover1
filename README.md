@@ -81,7 +81,7 @@ Voici les références auquelles j'ai pu avoir recours:
 
 -*Les notes de cours*
 
--*[Master Pointers in C: 10x Your C Coding, Youtube](https://www.youtube.com/watch?v=lrGjyfBC-u0)*
+-*[Master Pointers in C: 10x Your C Coding, Youtube](https://www.youtube.com/watch?v=IrGjyfBC-u0)*
 
 -*Il a pu aussi m'arriver de poser des questions sur le fonctionnement de C a 
 [ChatGPT](https://chatgpt.com) pour obtenir des explications, du contexte ou de l'aide sur certaines 
