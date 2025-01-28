@@ -178,7 +178,6 @@ int verif_first(){
  */
 int verif_last(){
 	int count = get_number_of_lines(stdin);
-	//get the number of the last line
   	char *line = get_line(stdin, count);
   	if (line == NULL || strcmp(line, "end scene") != 0){
           	fprintf(stderr, "error: last line must be exactly 'end scene'\n");
@@ -197,7 +196,6 @@ int verif_last(){
  */
 int parse_line(const char *line, int line_number, struct ParsedLine *parsed_line) {
   	char temp_line[MAX_LENGTH];
-	//copy line to avoid modifying it
   	strcpy(temp_line, line);
 
   	parsed_line->num_tokens = 0;
@@ -207,7 +205,6 @@ int parse_line(const char *line, int line_number, struct ParsedLine *parsed_line
   	while (token != NULL) {
 		strncpy(parsed_line->tokens[parsed_line->num_tokens], token, MAX_TOKEN_LENGTH - 1);
 		parsed_line->num_tokens++;
-		//seperate the string into tokens using the delimiter
 		token = strtok(NULL, DELIMS);
   	}
 }
@@ -220,9 +217,7 @@ int parse_line(const char *line, int line_number, struct ParsedLine *parsed_line
  */
 int verif_id(char* id, int line_number) {
 	char* temp = id;
-	//iterate through each char of the string
 	while (*id) {
-		//id has to be letters and numbers
 		if (!isalpha(*id) && !isdigit(*id)) {
 			fprintf(stderr, "error: invalid identifier \"%s\" (line #%d)\n", temp, line_number);
 			return 0;
@@ -238,7 +233,6 @@ int verif_id(char* id, int line_number) {
  * @param arg 	The argument
  */
 int verif_posint(char* arg) {
-	//cast char to int
 	int temp = atoi(arg);
 	if (temp < 0) {
 		return 0;
@@ -252,14 +246,11 @@ int verif_posint(char* arg) {
  * @param arg	The argument
  */
 int verif_int(char* arg) {
-	//first digit cant be a 0 unless its a one digit int
 	if (arg[0] == '0' && arg[1] != '\0') {
 		return 0;
 	}
 	char* temp = arg;
-	//iterate through each char of the string
         while (*arg) {
-		//the char has to be a digit or a '-'
                 if (!isdigit(*arg) && *arg != '-') {
                         return 0;
                 }
@@ -321,16 +312,13 @@ void add_building_values(struct Building *newBuilding, struct ParsedLine parsed_
 int build_building(struct ParsedLine parsed_line) {
 	struct Building newBuilding;
 	
-	//verify the id is valid
 	if(!verif_id(parsed_line.tokens[1], parsed_line.line_number)) {
 		return 0;
 	}
-	//verify the x and y are valid
 	if(!verif_x_y(parsed_line.tokens[2], parsed_line.line_number) ||
 		       	!verif_x_y(parsed_line.tokens[3], parsed_line.line_number)) {
                 return 0;
         }
-	//verify the w and h are valid
 	if(!verif_w_h_r(parsed_line.tokens[4], parsed_line.line_number) || 
 			!verif_w_h_r(parsed_line.tokens[5], parsed_line.line_number)) {
                 return 0;
@@ -364,16 +352,13 @@ void add_antenna_values(struct Antenna *newAntenna, struct ParsedLine parsed_lin
 int build_antenna(struct ParsedLine parsed_line) {
 	struct Antenna newAntenna;
 
-        //verify the id is valid
 	if(!verif_id(parsed_line.tokens[1], parsed_line.line_number)) {
 		return 0;
 	}
-        //verify the x and y are valid
 	if(!verif_x_y(parsed_line.tokens[2], parsed_line.line_number) ||
 			!verif_x_y(parsed_line.tokens[3], parsed_line.line_number)) {
                 return 0;
         }
-	//verify the r is valid
 	if(!verif_w_h_r(parsed_line.tokens[4], parsed_line.line_number)) {
                 return 0;
         }
@@ -442,10 +427,8 @@ int classify_type(char *type_token, char **type, int *token_num, int line_number
 int parse_all_lines(FILE *file) {
   	rewind(file);
   	int count = get_number_of_lines(file) - 1;
-	//start at line 2 to avoid begin scene
   	int line_number = 2;
 	
-	//iterate through de file
   	while(line_number < count) {
 	  	char *line = get_line(file, line_number);
 	  	char *type;
@@ -453,12 +436,10 @@ int parse_all_lines(FILE *file) {
 	  	struct ParsedLine parsed_line;
 	  	parse_line(line, line_number, &parsed_line);
 		
-		//verify type (building or antenna)
 	  	if (!classify_type(parsed_line.tokens[0], &type, &token_num, line_number)) {
 		  	return 0;	
 	  	}
 		
-		//verify number of arguments
 	  	if (!verif_num_arg(parsed_line, type, token_num)) {
 		  	return 0;
 	  	}
@@ -473,7 +454,6 @@ int parse_all_lines(FILE *file) {
  * @param value		The given value
  */
 int abs(int value) {
-	//returns absolute value of argument
 	return (value < 0) ? -value : value;
 }
 
@@ -484,12 +464,9 @@ int abs(int value) {
  * @param b2	Another building
  */
 int overlaps(struct Building b1, struct Building b2) {
-	//check if overlaps horizontally
 	int overlapX = abs(b1.x - b2.x) < (b1.w + b2.w);
-	//check if overlaps vertically
 	int overlapY = abs(b1.y - b2.y) < (b1.h + b2.h);
 	
-	//if both and then overlaps
 	return overlapX && overlapY;
 }
 
@@ -498,15 +475,12 @@ int overlaps(struct Building b1, struct Building b2) {
  * to check if they are unique or if they are overlapping.
  */
 int verif_overlap_buildings() {
-	//check every pair of building
 	for (int i = 0; i < scene.num_buildings; i++) {
 		for (int j = i + 1; j < scene.num_buildings; j++) {
-			//check if pair has the same identifier
 			if (strcmp(scene.buildings[i].id, scene.buildings[j].id) == 0) {
 				fprintf(stderr, "error: building identifier %s is non unique\n", scene.buildings[j].id);
 				return 0;
 			}
-			//check if pair overlaps
 			if (overlaps(scene.buildings[i], scene.buildings[j])) {
 				fprintf(stderr, "error: buildings %s and %s are overlapping\n", 
 						scene.buildings[i].id, scene.buildings[j].id);
@@ -521,7 +495,6 @@ int verif_overlap_buildings() {
  * Iterates through each pair of antennas to check if two of them have to same position.
  */
 int verif_posantenna() {
-	//check every pair of antennas to see if they have the same position
         for (int i = 0; i < scene.num_antennas; i++) {
                 for (int j = i + 1; j < scene.num_antennas; j++) {
                         if ((scene.antennas[i].x == scene.antennas[j].x)
@@ -541,23 +514,18 @@ int verif_posantenna() {
  * @param file	The stdin
  */
 int verification_in(FILE *file){
-	//first line
 	if (verif_first(file) == 0){
 		return 0;
 	}
-	//last line
 	if (verif_last(file) == 0){
 		return 0;
        	}
-	//parse all the stdin lines
 	if (parse_all_lines(file) == 0) {
 		return 0;
       	}
-	//check the overlapping buildings	
 	if (verif_overlap_buildings() == 0){
 		return 0;
 	}
-	//check if some antennas have the same position
 	if (verif_posantenna() == 0) {
 		return 0;
 	}
@@ -615,7 +583,6 @@ void many_buildings() {
  * Prints a summarized version of the scene.
  */
 void summarize() {
-	//handle the 9 possible casses 
 	if (scene.num_buildings == 0) {
 		no_buildings();
 	}
@@ -785,19 +752,15 @@ int exec_subcommand(const char* subcom) {
  * @param argv  The arguments
  */
 int main(int argc, char* argv[]) {
-	//verify if there is a subcommand
 	if (argc < 2) {
 		fprintf(stderr, "error: subcommand is mandatory\n");
 	  	return 1;
   	}
-	//verify that the subcommand is valid
 	if (!check_arg_valide(argv[1])){
        		fprintf(stderr, "error: subcommand '%s' is not recognized\n", argv[1]);
   	  	return 1;
  	}
-	//skip this part if the subcommand is help 
   	if (strcmp(argv[1], "help") != 0) {
-		//verify that everything in the stdin is correctly formated
 		if (!verification_in(stdin)){
 			return 1;
 		}
