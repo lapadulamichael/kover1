@@ -113,7 +113,9 @@ int sort_type;
 /**
  * Checks if the given subcommand is valid
  *
- * @param subcom  The given subcommand
+ * @param subcom	The given subcommand
+ *
+ * @return 		true (1) / false (0)
  */
 int check_arg_valide(const char* subcom){
 	if (strcmp(subcom, "bounding-box") != 0 &&
@@ -130,6 +132,8 @@ int check_arg_valide(const char* subcom){
  *
  * @param file	The stdin with all the lines
  * @param ligne	The specific wanted line
+ *
+ * @return	The line or NULL if no line is found
  */
 char* get_line(FILE* file, int ligne) {
 	static char line[MAX_LENGTH];
@@ -148,7 +152,9 @@ char* get_line(FILE* file, int ligne) {
 /**
  * Returns the total amount of lines in the stdin
  *
- * @param file Contains the stdin
+ * @param file	Contains the stdin
+ *
+ * @return 	The number of lines in the file
  */
 int get_number_of_lines(FILE* file) {
 	static char line[MAX_LENGTH];
@@ -163,6 +169,8 @@ int get_number_of_lines(FILE* file) {
 
 /**
  * Verifies the first line is valid
+ *
+ * @return 	true (1) / false (0)
  */
 int verif_first(){
   	char *line = get_line(stdin, 1);
@@ -175,6 +183,8 @@ int verif_first(){
 
 /**
  * Verifies the last line is valid
+ *
+ * @return	true (1) / false (0)
  */
 int verif_last(){
 	int count = get_number_of_lines(stdin);
@@ -214,6 +224,8 @@ int parse_line(const char *line, int line_number, struct ParsedLine *parsed_line
  *
  * @param id		The given id to verify
  * @param line_number	The number of the line that is being verified
+ *
+ * @return		true (1) / false (0)
  */
 int verif_id(char* id, int line_number) {
 	char* temp = id;
@@ -231,6 +243,8 @@ int verif_id(char* id, int line_number) {
  * Verifies that the given argument is a positive int
  *
  * @param arg 	The argument
+ *
+ * @return	true (1) / false (0)
  */
 int verif_posint(char* arg) {
 	int temp = atoi(arg);
@@ -244,6 +258,8 @@ int verif_posint(char* arg) {
  * Verifies that the given argument is a valid int
  *
  * @param arg	The argument
+ *
+ * @return 	true (1) / false (0)
  */
 int verif_int(char* arg) {
 	if (arg[0] == '0' && arg[1] != '\0') {
@@ -264,6 +280,8 @@ int verif_int(char* arg) {
  *
  * @param xy		x or y of an antenna or a building
  * @param line_number	The number of the line
+ *
+ * @return 		true (1) / false (0)
  */
 int verif_x_y(char* xy, int line_number) {
 	if (!verif_int(xy)){
@@ -278,6 +296,8 @@ int verif_x_y(char* xy, int line_number) {
  *
  * @param whr		w, h or r of an antenna or building
  * @param line_number	The number of the line
+ *
+ * @return		true (1) / false (0)
  */
 int verif_w_h_r(char* whr, int line_number) {
 	if (verif_int(whr)) {
@@ -308,6 +328,8 @@ void add_building_values(struct Building *newBuilding, struct ParsedLine parsed_
  * assigning them. Add the values and add the new building to the Scene array.
  *
  * @param parsed_line	The line struct from which the tokens will be taken from
+ *
+ * @return		If building has successfuly been created. true (1) / false (0)
  */
 int build_building(struct ParsedLine parsed_line) {
 	struct Building newBuilding;
@@ -347,7 +369,9 @@ void add_antenna_values(struct Antenna *newAntenna, struct ParsedLine parsed_lin
  * Create a new antenna struct. Verify that the tokens that will be added to it are valid before 
  * assigning them. Add the values and add the new building to the Scene array.
  *
- * @param parsed_line   The line struct from which the tokens will be taken from
+ * @param parsed_line   The line struct from which the tokens will be taken fromi
+ *
+ * @return              If antenna has successfuly been created. true (1) / false (0)
  */
 int build_antenna(struct ParsedLine parsed_line) {
 	struct Antenna newAntenna;
@@ -376,6 +400,8 @@ int build_antenna(struct ParsedLine parsed_line) {
  * @param parsed_line	The parsed line
  * @param type		The type of the line, either a building or an antenna
  * @param token_num 	The correct number of tokens needed
+ *
+ * @return		true (1) / false (0)
  */
 int verif_num_arg(struct ParsedLine parsed_line, char* type, int token_num) {
 	if (parsed_line.num_tokens != token_num) {
@@ -404,6 +430,8 @@ int verif_num_arg(struct ParsedLine parsed_line, char* type, int token_num) {
  * @param type		The variable that needs to be modified to have the correct type
  * @param token_number	The variable that needs to be modified to have to correct token_number
  * @param line_number	The number of the line
+ *
+ * @return		true (1) / false (0)
  */
 int classify_type(char *type_token, char **type, int *token_num, int line_number) {
 	if (strcmp(type_token, "building") == 0) {
@@ -422,7 +450,9 @@ int classify_type(char *type_token, char **type, int *token_num, int line_number
 /**
  * Parse all the lines in the stdin. Verify that the type and the number of tokens are valid.
  *
- * @param file	Contains the lines of the stdin
+ * @param file	Contains the lines of the stdin.
+ *
+ * @return 	true (1) / false (0)
  */
 int parse_all_lines(FILE *file) {
   	rewind(file);
@@ -452,6 +482,8 @@ int parse_all_lines(FILE *file) {
  * Returns the absolute value of a given value.
  *
  * @param value		The given value
+ *
+ * @return		The absolute value
  */
 int abs(int value) {
 	return (value < 0) ? -value : value;
@@ -462,6 +494,8 @@ int abs(int value) {
  *
  * @param b1	A building
  * @param b2	Another building
+ *
+ * @return 	true if overlaps / false if does not
  */
 int overlaps(struct Building b1, struct Building b2) {
 	int overlapX = abs(b1.x - b2.x) < (b1.w + b2.w);
@@ -472,7 +506,9 @@ int overlaps(struct Building b1, struct Building b2) {
 
 /**
  * Iterates through all the buildings and compares each possible pair 
- * to check if they are unique or if they are overlapping.
+ * to verify if they are unique or if they are overlapping.
+ *
+ * @return	true (1) / false (0)
  */
 int verif_overlap_buildings() {
 	for (int i = 0; i < scene.num_buildings; i++) {
@@ -492,7 +528,9 @@ int verif_overlap_buildings() {
 }
 
 /**
- * Iterates through each pair of antennas to check if two of them have to same position.
+ * Iterates through each pair of antennas to verify if two of them have to same position.
+ *
+ * @return 	true (1) / false (0)
  */
 int verif_posantenna() {
         for (int i = 0; i < scene.num_antennas; i++) {
@@ -512,6 +550,8 @@ int verif_posantenna() {
  * Runs all the functions to verify that the stdin is respects all the required criterias.
  *
  * @param file	The stdin
+ *
+ * @return	true (1) / false (0)
  */
 int verification_in(FILE *file){
 	if (verif_first(file) == 0){
@@ -599,6 +639,8 @@ void summarize() {
  *
  * @param a	First element
  * @param b	Second element
+ *
+ * @return	An int that represents a comparison of both elements	
  */
 int sort_buildings_antennas(const void *a, const void *b) {
 	if (sort_type == 0) {
@@ -606,12 +648,11 @@ int sort_buildings_antennas(const void *a, const void *b) {
     		const struct Building *building_b = (const struct Building *)b;
     		return strcmp(building_a->id, building_b->id);
 	}
-	else if (sort_type == 1) {
+	else {
 	        const struct Antenna *antenna_a = (const struct Antenna *)a;
        		const struct Antenna *antenna_b = (const struct Antenna *)b;
         	return strcmp(antenna_a->id, antenna_b->id);
 	}
-	return 1;
 }
 
 /**
@@ -635,7 +676,9 @@ void describe() {
 }
 
 /**
- * Finds and returns the x coordinate that is the furthest to the left reached by any element of the scene. 
+ * Finds and returns the x coordinate that is the furthest to the left reached by any element of the scene.
+ *
+ * @return	Minimum x 
  */
 int cote_ouest() {
 	int min = scene.buildings[0].x - scene.buildings[0].w;
@@ -654,42 +697,48 @@ int cote_ouest() {
 
 /**
  * Finds and returns the x coordinate that is the furthest to the right reached by any element of the scene.
+ *
+ * @return	Maximum x
  */
 int cote_est() {
-        int min = scene.buildings[0].x + scene.buildings[0].w;
+        int max = scene.buildings[0].x + scene.buildings[0].w;
         for (int i = 1; i < scene.num_buildings; i++) {
-                if ((scene.buildings[i].x + scene.buildings[i].w) > min) {
-                        min = scene.buildings[i].x + scene.buildings[i].w;
+                if ((scene.buildings[i].x + scene.buildings[i].w) > max) {
+                        max = scene.buildings[i].x + scene.buildings[i].w;
                 }
         }
         for (int i = 0; i < scene.num_antennas; i++) {
-                if ((scene.antennas[i].x + scene.antennas[i].r) > min) {
-                        min = scene.antennas[i].x + scene.antennas[i].r;
+                if ((scene.antennas[i].x + scene.antennas[i].r) > max) {
+                        max = scene.antennas[i].x + scene.antennas[i].r;
                 }
         }
-        return min;
+        return max;
 } 
 
 /**
  * Finds and returns the y coordinate that is the furthest to the top reached by any element of the scene.
+ *
+ * @return	Maximum y
  */
 int cote_nord() {
-        int min = scene.buildings[0].y + scene.buildings[0].h;
+        int max = scene.buildings[0].y + scene.buildings[0].h;
         for (int i = 1; i < scene.num_buildings; i++) {
-                if ((scene.buildings[i].y + scene.buildings[i].h) > min) {
-                        min = scene.buildings[i].y + scene.buildings[i].h;
+                if ((scene.buildings[i].y + scene.buildings[i].h) > max) {
+                        max = scene.buildings[i].y + scene.buildings[i].h;
                 }
         }
         for (int i = 0; i < scene.num_antennas; i++) {
-                if ((scene.antennas[i].y + scene.antennas[i].r) > min) {
-                        min = scene.antennas[i].y + scene.antennas[i].r;
+                if ((scene.antennas[i].y + scene.antennas[i].r) > max) {
+                        max = scene.antennas[i].y + scene.antennas[i].r;
                 }
         }
-        return min;
+        return max;
 } 
 
 /**
  * Finds and returns the y coordinate that is the furthest to the bottom reached by any element of the scene.
+ *
+ * @return	Minimum y
  */
 int cote_sud() {
         int min = scene.buildings[0].y - scene.buildings[0].h;
