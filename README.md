@@ -51,6 +51,23 @@ le contenu d'un fichier vers l'entree standard. Voici un exemple d'utilisation:
 $ bin/kover describe < examples/3b2a.scene
 ```
 
+Voici quelques brèves explications sur ce que fait exactement chaque commande:
+
+La subcommande `help` sert à afficher le manuel d'utilisation à la sortie standart.
+
+La subcommande `summarize` affiche un résumé (nombre de buildings et 
+d'antennes) des éléments qui composent la scène.
+
+La subcommande `describe` affiche le résumé en plus des détails de chaque 
+élément qui compose la scène.
+
+Pour finir, la subcommande `bounding-box` affiche les dimensions du plus petit 
+rectangle qui contient tous les éléments de la scène, incluant la portée des 
+antennes.
+
+Pour plus de détail au niveau du fonctionnement du programme et des 
+subcommandes, se référer au manuel ou au [sujet](sujet.md).
+
 ## Tests
 
 Pour lancer la suite de tests automatique, simplement utiliser la commande 
@@ -83,9 +100,11 @@ Voici les références auquelles j'ai pu avoir recours:
 
 -*[Master Pointers in C: 10x Your C Coding, Youtube](https://www.youtube.com/watch?v=IrGjyfBC-u0)*
 
--*Il a pu aussi m'arriver de poser des questions sur le fonctionnement de C a 
-[ChatGPT](https://chatgpt.com) pour obtenir des explications, du contexte ou de l'aide sur certaines 
-de mes incomprehensions.*
+-*Il a pu aussi m'arriver de poser des questions sur le fonctionnement du 
+language C à [ChatGPT](https://chatgpt.com) pour obtenir des explications, 
+du contexte ou de l'aide sur certaines de mes incomprehensions. Aucun code 
+ne fut copier ou retranscrit directement de ChatGPT, c'était uniquement pour 
+améliorer ma compréhension.*
 
 ## État du projet
 
